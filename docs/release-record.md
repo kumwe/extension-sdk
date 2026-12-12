@@ -71,7 +71,7 @@
       },
       {
         "path": "resources/contract/classification.json",
-        "sha256": "15b7d5438d48af1df35f985eba131292e7a46184fc8d5f7436b8a17b95df9c7c"
+        "sha256": "7873ba98f59343ddb526fa7107b885abbb40e19f6268a2ff10689c36f80c2e7e"
       },
       {
         "path": "resources/contract/generations.json",
@@ -79,7 +79,7 @@
       },
       {
         "path": "resources/PIN.json",
-        "sha256": "da401f6177dac1b2e1e7e5dc0caf0daf377ef506fcccdb9c507bef62240260e0"
+        "sha256": "609306f1c3d61b99aab47f37483b81e6eff24302c040ff36b541663076982a55"
       }
     ],
     "intentionally_excluded": [
