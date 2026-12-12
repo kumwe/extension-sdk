@@ -9,6 +9,13 @@
 Notable changes to `kumwe/extension-sdk` are recorded here in
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 0.4.2 — 2026-12-12
+
+- Generate component projects with SDK 0.4.2 and Computation 0.3.4 in development. The SDK CLI
+  and generated tests now use Engine 1.0.4. The production PHP API stays portable.
+- Select Producer 0.9.0 to share Studio 0.1.0-beta.14 with the App. Manifest schema 7,
+  contribution SPI 5 and the public SDK contracts remain unchanged.
+
 ## 0.4.1 — 2026-12-12
 
 - Pin Producer 0.8.0 so extensions and their host share Studio 0.1.0-beta.13. Manifest schema 7,

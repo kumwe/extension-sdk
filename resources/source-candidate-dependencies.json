@@ -57,10 +57,10 @@
   },
   {
     "package": "kumwe/computation",
-    "version": "0.2.1",
+    "version": "0.3.4",
     "state": "Published stable PHP coordinate; source verification does not constitute independent release attestation.",
     "repository": "https://github.com/kumwe/computation.git",
-    "requested_ref": "6ac52321c2a5089f52d44e20cfa6374064960e8a"
+    "requested_ref": "e483e06f6dbeacd72c17d1601c0ec2b2fc0ff98f"
   },
   {
     "package": "kumwe/contribution",
@@ -106,10 +106,10 @@
   },
   {
     "package": "kumwe/producer",
-    "version": "0.8.0",
+    "version": "0.9.0",
     "state": "Published stable PHP coordinate; source verification does not constitute independent release attestation.",
     "repository": "https://github.com/kumwe/producer.git",
-    "requested_ref": "2e4aabd6d431cad0403bb644b78c637de6987bab"
+    "requested_ref": "c304b2befbb2c694a00b6fdab8a0cb36aa724ed1"
   },
   {
     "package": "kumwe/record-model",

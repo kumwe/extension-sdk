@@ -32,8 +32,8 @@
     "version": "0.1.1"
   },
   "kumwe/computation": {
-    "ref": "6ac52321c2a5089f52d44e20cfa6374064960e8a",
-    "version": "0.2.1"
+    "ref": "e483e06f6dbeacd72c17d1601c0ec2b2fc0ff98f",
+    "version": "0.3.4"
   },
   "kumwe/contribution": {
     "ref": "2fc75742aa5a7d78418d2f586fa3043271e70082",
@@ -60,8 +60,8 @@
     "version": "0.2.2"
   },
   "kumwe/producer": {
-    "ref": "2e4aabd6d431cad0403bb644b78c637de6987bab",
-    "version": "0.8.0"
+    "ref": "c304b2befbb2c694a00b6fdab8a0cb36aa724ed1",
+    "version": "0.9.0"
   },
   "kumwe/record-model": {
     "ref": "907d5175fe4c6fe1d30e8fa92560dc569631d98d",
