@@ -59,8 +59,14 @@ hosted attestation.
 
 ## Stable native fixtures and the two complete graphs
 
-`native-releases.json` stays `null` until actual independently verified stable Engine
-and binding releases have accessible original evidence. Its schema is
+The current [native selection](native-releases.json) identifies the historical Engine
+and PHP binding 1.0.3 pair. Both [Engine](https://github.com/kumwe/extension-sdk/actions/runs/34524489571)
+and [binding](https://github.com/kumwe/extension-sdk/actions/runs/34526160790) attestations
+are preserved. GitHub currently lists no retained artifacts for either run. Historical
+replay requires both original evidence ZIPs and fails before a fixture is built if
+either is missing. The verifier reports both owners' download failures together.
+
+The native selection schema is
 `kumwe-verified-native-selection/v1`, with `engine` and `extension` entries containing
 `name`, `version`, `source_commit`, the **published compressed** `archive_sha256`,
 `attestation: {zip_uri, zip_sha256, member, member_sha256}`, and
@@ -77,9 +83,21 @@ token to read its metadata and original ZIP; it does not publish the envelope or
 send the token to artifact storage. Exact artifact ID, run, verifier head, owner name,
 expiry, size and ZIP digest must match before the unchanged inventory and receipt
 checks run. Attestation ZIPs retain their immutable Git URI convention. Actions
-evidence is retained for 90 days, not permanently: expiry or deletion requires a new
-genuine independent verification and updated observed receipt coordinates. A missing
-artifact never falls back to a reconstructed or unverified envelope.
+evidence can expire after 90 days. Preserve the original ZIP alongside its attestation
+before expiry. To recover an expired download, verify a backup against its recorded
+`zip_sha256`, preserve the unchanged ZIP in an immutable SDK evidence commit, then
+replace only `actions_artifact` with its `zip_uri` in a reviewed change. Keep the
+original run and artifact metadata with the archived evidence. Re-zipping extracted
+files or substituting an attestation cannot reproduce the original verification.
+
+| Historical owner | Run | Original artifact ID | Expected original ZIP SHA-256 |
+| --- | --- | --- | --- |
+| Engine 1.0.3 | 34524489571 | 10171071655 | `1c8c9da8542d171eacaf5bb85e056158d1676b82c4c90f48a368e1a6dd32dc8f` |
+| PHP binding 1.0.3 | 34526160790 | 10171695487 | `273798a8d201d4f8a7345a504584f8ef966817855cccb78b98bfcf6babfae519` |
+
+If no backup exists, independently qualify a new matched pair while its original
+quality checkout and binding sync logs are available. Preserve both envelopes and
+attestations. A new pair provides separate evidence and cannot repair a historical run.
 
 `materialize-native-evidence.mjs` checks the original ZIP/member hashes, complete
 external receipt schema, source coordinates, all four previously verified publisher
@@ -97,11 +115,24 @@ to those subprocesses. SDK's original production ZIP consumer and the complete
 portable graph still run with the original native-free PHP. Native Computation's
 source and production consumer use the verified stable fixture.
 
-`releases.json` is the explicit portable graph selection.
-`native-php-releases.json` selects the additional native Computation archive; the current
-workflow constrains it to 0.3.3. A complete portable selection contains all 31 package
-owners. Once both selections and native receipts are complete, the workflow verifies
-the additional archive and builds a separate native graph by replacing only Computation.
+## Selection and current coverage
+
+Run `php tools/release-verification/plan-package-set.php` to inspect the checked-in
+selection. The workflow uses the same owner inventory as the archive consumer. It
+rejects duplicate and unrelated owners, floating coordinates and a missing historical
+selection. [The portable list](releases.json) is currently empty. Both complete graph
+consumers therefore skip even if the historical ZIPs are restored.
+
+[The historical PHP selection](native-php-releases.json) requests Computation 0.3.3.
+[App RC1](https://github.com/kumwe/app/blob/94c80023cf4f4309ed41e3b8def4517a41b10969/composer.json)
+uses Computation 0.3.4, native 1.0.4 and SDK 0.4.2. The SDK's source and generated
+project tests exercise those versions separately. The 31-owner extraction graph
+includes `kumwe/conversion-extension` in addition to App's 30 Kumwe dependencies.
+
+A current qualification needs a reviewed selection of all 31 stable portable owners,
+independent evidence for the matching native pair and its Computation release, and
+separate successful archive checks. Preserve the historical replay when adding new
+coordinates. The native graph replaces only the portable Computation archive.
 Both modes perform a fresh no-dev authoritative install and a second installation
 from the unchanged lock with network disabled. The native mode also checks the actual
 module's full expected tuple and native adapter behavior. Neither mode claims App
