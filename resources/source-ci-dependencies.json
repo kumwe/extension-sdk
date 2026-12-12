@@ -60,8 +60,8 @@
     "version": "0.2.2"
   },
   "kumwe/producer": {
-    "ref": "f22ddbf52f5566cdf792add9f02edeb793651e32",
-    "version": "0.7.0"
+    "ref": "2e4aabd6d431cad0403bb644b78c637de6987bab",
+    "version": "0.8.0"
   },
   "kumwe/record-model": {
     "ref": "907d5175fe4c6fe1d30e8fa92560dc569631d98d",

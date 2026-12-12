@@ -9,6 +9,12 @@
 Notable changes to `kumwe/extension-sdk` are recorded here in
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 0.4.1 — 2026-12-12
+
+- Pin Producer 0.8.0 so extensions and their host share Studio 0.1.0-beta.13. Manifest schema 7,
+  SPI 5 and the public SDK contracts stay unchanged.
+- Generate new component projects with SDK 0.4.1.
+
 ## 0.4.0 — 2026-12-12
 
 - Add manifest schema 7 and contribution SPI 5 for extension-owned Studio authoring targets.
