@@ -225,7 +225,8 @@ final readonly class ManifestContributions
         ManifestContributionGraphValidator::validate($canonicalEncoder, $owner, $data, $manifestSchema);
         $data = self::canonicalGraph($data);
 
-        $capabilities = self::index(array_map(static function (array $item) use ($owner): array {
+        $capabilityDeclarations = [];
+        foreach (self::objects($data['capabilities'] ?? [], 'contributions.capabilities') as $item) {
             self::knownKeys(
                 $item,
                 ['id', 'label', 'description', 'allowed_scopes', 'delegatable', 'high_impact', 'lifecycle', 'version'],
@@ -243,10 +244,12 @@ final readonly class ManifestContributions
             ];
             $owner->assertOwns($declaration['id'], ManifestIdentifierPolicies::forKind('capability'));
 
-            return $declaration;
-        }, self::objects($data['capabilities'] ?? [], 'contributions.capabilities')), 'capability', 'id');
+            $capabilityDeclarations[] = $declaration;
+        }
+        $capabilities = self::index($capabilityDeclarations, 'capability');
 
-        $resourcePolicies = self::index(array_map(static function (array $item) use ($owner): array {
+        $policyDeclarations = [];
+        foreach (self::objects($data['resource_policies'] ?? [], 'contributions.resource_policies') as $item) {
             self::knownKeys(
                 $item,
                 ['id', 'capability', 'resources', 'installation_global', 'system_identities', 'lifecycle', 'version'],
@@ -272,8 +275,9 @@ final readonly class ManifestContributions
             $owner->assertOwns($declaration['id'], ManifestIdentifierPolicies::forKind('resource policy'));
             $owner->assertOwns($declaration['capability'], ManifestIdentifierPolicies::forKind('capability'));
 
-            return $declaration;
-        }, self::objects($data['resource_policies'] ?? [], 'contributions.resource_policies')), 'resource policy', 'id');
+            $policyDeclarations[] = $declaration;
+        }
+        $resourcePolicies = self::index($policyDeclarations, 'resource policy');
 
         $workspaces = self::indexDefinitions(array_map(static function (array $item) use (
             $owner,
