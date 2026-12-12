@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: kumwe/kumwe-engine
-          ref: 7ad5cf913af6feb984fe5b85451104179634df83
+          ref: 9bc8acf35effc60d3479aa0b9e6678c9d03edb22
           path: native
           persist-credentials: false
       - name: Check out access-control source
@@ -174,7 +174,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: kumwe/computation
-          ref: 6ac52321c2a5089f52d44e20cfa6374064960e8a
+          ref: e483e06f6dbeacd72c17d1601c0ec2b2fc0ff98f
           path: dependencies/computation
           persist-credentials: false
       - name: Set up PHP
@@ -187,7 +187,7 @@ jobs:
       - name: Build and load pinned native extension
         working-directory: native
         run: |
-          test "$(git rev-parse HEAD)" = 7ad5cf913af6feb984fe5b85451104179634df83
+          test "$(git rev-parse HEAD)" = 9bc8acf35effc60d3479aa0b9e6678c9d03edb22
           php tools/generate-arginfo.php --check
           php tools/verify-binding.php
           php tools/verify-engine.php
