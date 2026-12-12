@@ -71,7 +71,7 @@
             "type": "Kumwe\\Extension\\Manifest\\ManifestContributions",
             "kind": "class",
             "path": "src/Manifest/ManifestContributions.php",
-            "source_sha256": "8b4bb9b3d4cadf7adff2c66fb07e4b62b9f5d4068360a957889510c52c375102"
+            "source_sha256": "1eee36f56611d621731030ed96287c8c2c2685434aee55ae902faff2be662971"
         },
         {
             "type": "Kumwe\\Extension\\Manifest\\ManifestIdentifierPolicies",
