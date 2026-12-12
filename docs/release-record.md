@@ -55,19 +55,19 @@
     "public_manifests": [
       {
         "path": "resources/public-api/v1.json",
-        "sha256": "956dd84e7fef8902f7785e023fe002d5a5236474d7d2f66bdd6a435642bdda19"
+        "sha256": "26893f774dd1321c706d8c2d65e1a80340d562e76076453422d8d57579e6d62e"
       },
       {
         "path": "resources/public-api/signature-details-v1.json",
-        "sha256": "c1f3abe4b93ddade0ed8d162eb3c42d34b118a41ac2a4fe2076c52c347076435"
+        "sha256": "bc56a28089c8eaf871fe5f55ad4f625ec597ccefba10977977cd635115fbb7a8"
       },
       {
         "path": "resources/capabilities/v1.json",
-        "sha256": "9e50eb4bab8ab8af9837d315ec36cb70f20ba5bcac14aef5c04803a63de1ac3c"
+        "sha256": "d989aad6c1fa78cc18bdfee2f59876f052f94515425c158579c1a87be206e13b"
       },
       {
         "path": "resources/service-map/v1.json",
-        "sha256": "5ade04e1b0e64ca880214ba5ccadbf20b75439612e2c2218c177df58588ee1bb"
+        "sha256": "fab16dfc44c7c21669f8a4b651ba026016a8b351e6e7c2cbe8cca7b82a6c8a38"
       },
       {
         "path": "resources/contract/classification.json",
@@ -79,7 +79,7 @@
       },
       {
         "path": "resources/PIN.json",
-        "sha256": "6d8ba5c1b2b120b3f3348f9629e18f6ca2ca7cca098a4f1a893dfa28cc92e218"
+        "sha256": "da401f6177dac1b2e1e7e5dc0caf0daf377ef506fcccdb9c507bef62240260e0"
       }
     ],
     "intentionally_excluded": [
@@ -2296,7 +2296,7 @@
     "examples": [
       "examples/direct-construction.php"
     ],
-    "changelog_record": "CHANGELOG.md 0.3.6"
+    "changelog_record": "CHANGELOG.md 0.3.7"
   },
   "release_expectations": {
     "version_policy": "Exact pre-1.0 canonical dependency pins; SDK 0.3 preserves the existing 96 owned public exports while removing duplicate declarations now owned by extracted packages.",
