@@ -28,7 +28,7 @@ final class ManifestIdentifierPolicies
         $surface = str_replace(' ', '-', $kind);
 
         return match ($kind) {
-            'canonical composition document', 'canonical_composition_document' =>
+            'canonical composition document', 'canonical_composition_document', 'studio_authoring_target' =>
                 SurfaceIdentifierPolicy::slash($surface, ['core', 'studio.core']),
             'composition_host_binding' => SurfaceIdentifierPolicy::slash(
                 $surface,

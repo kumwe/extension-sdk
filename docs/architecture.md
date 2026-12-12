@@ -6,12 +6,12 @@ can satisfy validated identifiers; they cannot declare new routes, jobs, policie
 relationships. The consuming host retains admission, authorization, activation, persistence and
 execution policy. Canonical domain values retain their package namespaces and implementation owners.
 
-`resources/contract/classification.json` identifies the 96 public SDK types and their source digests.
+`resources/contract/classification.json` identifies the 97 public SDK types and their source digests.
 `resources/contract/generations.json` identifies the six manifest and four binding-SPI generations.
 The standard `resources/public-api/v1.json` projects those exact types into the governed signature
 schema. The accompanying signature details retain defaults and constant values; the API reference
 includes source PHPDoc and every declared public member. CI rejects drift among these records.
-Two PHPUnit bridge classes are optional development integrations; 94 public types are loadable
+Two PHPUnit bridge classes are optional development integrations; 95 public types are loadable
 without PHPUnit. Internal `Support` helpers are implementation details.
 
 ## Explicit construction

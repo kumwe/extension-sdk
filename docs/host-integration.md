@@ -33,3 +33,24 @@ Routes, events, jobs, projections, policies, Studio documents and other contribu
 validated manifest. Executable provider code supplies implementations for declared IDs; it cannot create a
 second declarative relationship. Per-route renderer capabilities close over the validated owner and view or
 template, so extension code cannot select another route surface at render time.
+
+## Studio authoring targets
+
+Manifest schema 7 with contribution SPI 5 accepts `contributions.composition.authoring_targets`.
+Each entry carries the canonical JSON string of one Studio declaration in its `canonical` member.
+See the [product editor fixture](../resources/fixtures/generations/manifest-7/kumwe.json).
+Schema 6 continues to accept only `documents` and `host_bindings` under `composition`.
+
+Retrieve declarations through `$manifest->contributions()->studioAuthoringTargets()` or use
+`studioAuthoringTarget($identifier)` for an exact match. Treat a missing target as unavailable.
+Each target preserves its signed bytes and returns a fresh `stdClass` from `document()`.
+Producer validates the `authoring-target` declaration. The SDK requires the declaring package's
+namespace on the target ID, owner ID, surface and every resource type. Its owner version must
+match the package version. Core and Studio namespaces are reserved.
+
+The host resolves core and active, trusted extension targets through the same admission path.
+Check the current site, resource, eligibility, capabilities, contribution dependencies and save
+policy before exposing the editor, then recheck authority on operations. Reject ambiguous targets,
+missing dependencies, stale generations and disabled owners. A declaration does not grant access
+to a resource, create a capability or register executable code. Keep server-side context, layout
+policy and grant decisions under host control.

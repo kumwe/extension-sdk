@@ -1,7 +1,7 @@
 {
     "schema": "kumwe-package-public-api/v1",
     "package": "kumwe/extension-sdk",
-    "release": "0.3.7",
+    "release": "0.4.0",
     "namespace": "Kumwe\\Extension\\",
     "symbols": {
         "Kumwe\\Extension\\Contract\\NameBasedUuid": {
@@ -552,6 +552,9 @@
                 },
                 "CANONICAL_COMPOSITION_SPI_VERSION": {
                     "type": "int"
+                },
+                "AUTHORING_SPI_VERSION": {
+                    "type": "int"
                 }
             },
             "properties": {
@@ -1062,6 +1065,26 @@
                         }
                     ],
                     "return": "?Kumwe\\Extension\\Spi\\Contribution\\CompositionHostBinding"
+                },
+                "studioAuthoringTargets": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "array"
+                },
+                "studioAuthoringTarget": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [
+                        {
+                            "name": "identifier",
+                            "type": "string",
+                            "optional": false,
+                            "variadic": false,
+                            "by_reference": false
+                        }
+                    ],
+                    "return": "?Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget"
                 },
                 "executableBindingRequirements": {
                     "visibility": "public",
@@ -5353,6 +5376,68 @@
                         }
                     ],
                     "return": "?static"
+                }
+            },
+            "deprecated": null
+        },
+        "Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget": {
+            "kind": "class",
+            "stability": "stable",
+            "file": "src/Spi/Contribution/StudioAuthoringTarget.php",
+            "abstract": false,
+            "final": true,
+            "readonly": true,
+            "parent": null,
+            "interfaces": [
+                "Kumwe\\Contribution\\ContributionDefinition"
+            ],
+            "constants": {},
+            "properties": {
+                "canonical": {
+                    "type": "string",
+                    "static": false,
+                    "readonly": true
+                }
+            },
+            "methods": {
+                "__construct": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [
+                        {
+                            "name": "extension",
+                            "type": "Kumwe\\Extension\\Manifest\\ExtensionIdentifier",
+                            "optional": false,
+                            "variadic": false,
+                            "by_reference": false
+                        },
+                        {
+                            "name": "canonical",
+                            "type": "string",
+                            "optional": false,
+                            "variadic": false,
+                            "by_reference": false
+                        }
+                    ],
+                    "return": null
+                },
+                "identifier": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                "document": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "stdClass"
+                },
+                "toArray": {
+                    "visibility": "public",
+                    "static": false,
+                    "parameters": [],
+                    "return": "array"
                 }
             },
             "deprecated": null

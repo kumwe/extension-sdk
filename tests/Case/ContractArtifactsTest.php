@@ -22,8 +22,8 @@ final class ContractArtifactsTest extends TestCase
 
         $this->assertSame(0, $status, 'The canonical SDK artifacts must verify. ' . $output);
         $this->assertStringContains('Canonical SDK contract verified:', $output, 'The verifier identifies its authority.');
-        $this->assertStringContains('6 manifest generations', $output, 'All manifest generations are recorded.');
-        $this->assertStringContains('4 SPI generations', $output, 'All contribution SPI generations are recorded.');
+        $this->assertStringContains('7 manifest generations', $output, 'All manifest generations are recorded.');
+        $this->assertStringContains('5 SPI generations', $output, 'All contribution SPI generations are recorded.');
     }
 
     /** @since 0.2.0 */

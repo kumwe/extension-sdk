@@ -84,7 +84,7 @@ final class GeneratedSourceAutoloadTest extends TestCase
         $map = $this->manifestMap($source, $package->manifest);
         $composer = json_decode((string) file_get_contents($source . '/composer.json'), true);
         $this->assertTrue(is_array($composer), 'The generated composer.json decodes.');
-        $this->assertSame('0.3.7', $composer['require']['kumwe/extension-sdk'] ?? null,
+        $this->assertSame('0.4.0', $composer['require']['kumwe/extension-sdk'] ?? null,
             'Generated code targets this canonical SDK release, not a deleted development branch.');
         $this->assertSame('stable', $composer['minimum-stability'] ?? null,
             'Generated components resolve stable PHP packages.');
@@ -117,7 +117,7 @@ final class GeneratedSourceAutoloadTest extends TestCase
     public function testEveryGenerationFixtureClassAutoloadsAgainstTheSdk(): void
     {
         $fixtures = glob(dirname(__DIR__, 2) . '/resources/fixtures/generations/manifest-*') ?: [];
-        $this->assertSame(6, count($fixtures), 'All six generation fixtures are shipped.');
+        $this->assertSame(7, count($fixtures), 'All seven generation fixtures are shipped.');
         $checked = 0;
         foreach ($fixtures as $fixture) {
             $manifest = ExtensionManifest::fromJson(self::encoder(), (string) file_get_contents($fixture . '/kumwe.json'));
