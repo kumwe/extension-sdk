@@ -20,7 +20,7 @@ use ZipArchive;
 
 /**
  * With canonical Composer dependencies installed, the static conformance runner passes over all
- * six SDK-owned generations and reports hostile packages without a host implementation.
+ * seven SDK-owned generations and reports hostile packages without a host implementation.
  *
  * @since  0.1.0
  */
@@ -33,12 +33,12 @@ final class ConformanceRunnerTest extends TestCase
      *
      * @since   0.1.0
      */
-    public function testFacadePassesAllSixVendoredGenerations(): void
+    public function testFacadePassesAllVendoredGenerations(): void
     {
         $work = $this->workspace();
         $facade = ExtensionPackageConformance::withProductionDefaults(self::encoder());
         $generations = glob(dirname(__DIR__, 2) . '/resources/fixtures/generations/manifest-*') ?: [];
-        $this->assertSame(6, count($generations), 'All six generation fixtures are vendored.');
+        $this->assertSame(7, count($generations), 'All seven generation fixtures are vendored.');
         foreach ($generations as $source) {
             $archive = $work . '/' . basename($source) . '.zip';
             (new DeterministicPackageBuilder(self::encoder(), $this->inspector()))->build($source, $archive);

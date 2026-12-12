@@ -55,31 +55,31 @@
     "public_manifests": [
       {
         "path": "resources/public-api/v1.json",
-        "sha256": "26893f774dd1321c706d8c2d65e1a80340d562e76076453422d8d57579e6d62e"
+        "sha256": "71e665cb68fea95a98ad167252375edb8aa3505d5d073da94bd2e0b3b85ae1fe"
       },
       {
         "path": "resources/public-api/signature-details-v1.json",
-        "sha256": "bc56a28089c8eaf871fe5f55ad4f625ec597ccefba10977977cd635115fbb7a8"
+        "sha256": "d1906f97189edbf5150bbe84b6ba4d3d208a96f305dc734602f7d0791a1f3be3"
       },
       {
         "path": "resources/capabilities/v1.json",
-        "sha256": "d989aad6c1fa78cc18bdfee2f59876f052f94515425c158579c1a87be206e13b"
+        "sha256": "e7ea9b64e1cb06bfac28c4f28996fcc4ad23e3c23b130f2be174f82a2747574e"
       },
       {
         "path": "resources/service-map/v1.json",
-        "sha256": "fab16dfc44c7c21669f8a4b651ba026016a8b351e6e7c2cbe8cca7b82a6c8a38"
+        "sha256": "64726530f78c4a3d87831b18908aeea850a08911fdb7d4183f1fd639ddd22df3"
       },
       {
         "path": "resources/contract/classification.json",
-        "sha256": "7873ba98f59343ddb526fa7107b885abbb40e19f6268a2ff10689c36f80c2e7e"
+        "sha256": "122cc2aa18dd08453d3c14d48e399f0ec5bae3a3c08fff2eee9dfab7b7a5c061"
       },
       {
         "path": "resources/contract/generations.json",
-        "sha256": "78b0138c24f267200c3350bbffcedfb836127d3d2db99f9eda77a8d607bd3b30"
+        "sha256": "1a7599c0d2d6fff1ac17245045c347d5fd2a7d96a5e5829dd83b131c581b6a39"
       },
       {
         "path": "resources/PIN.json",
-        "sha256": "609306f1c3d61b99aab47f37483b81e6eff24302c040ff36b541663076982a55"
+        "sha256": "4186afb56d0a991bf3792ad6ea73bf4ee19785f8954e860dc2689a3a76390757"
       }
     ],
     "intentionally_excluded": [
@@ -273,6 +273,8 @@
           "canonicalCompositionDocument",
           "compositionHostBindings",
           "compositionHostBinding",
+          "studioAuthoringTargets",
+          "studioAuthoringTarget",
           "executableBindingRequirements",
           "surfaceCounts",
           "declarations",
@@ -285,7 +287,8 @@
           "SPI_VERSION",
           "CURRENT_SPI_VERSION",
           "COMPOSITION_SPI_VERSION",
-          "CANONICAL_COMPOSITION_SPI_VERSION"
+          "CANONICAL_COMPOSITION_SPI_VERSION",
+          "AUTHORING_SPI_VERSION"
         ],
         "exceptions": [
           "Declared parameter, filesystem, archive, cryptographic and domain refusals are preserved in source PHPDoc and docs/public-api.md."
@@ -1637,6 +1640,28 @@
         "compatibility": "Canonical SDK export retains its exact name and public member contract."
       },
       {
+        "old_fqcn": "Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget",
+        "new_fqcn": "Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget",
+        "source_path": "src/Spi/Contribution/StudioAuthoringTarget.php",
+        "target_path": "src/Spi/Contribution/StudioAuthoringTarget.php",
+        "kind": "class",
+        "public_methods": [
+          "__construct",
+          "identifier",
+          "document",
+          "toArray"
+        ],
+        "public_properties": [
+          "canonical"
+        ],
+        "public_constants": [],
+        "exceptions": [
+          "Declared parameter, filesystem, archive, cryptographic and domain refusals are preserved in source PHPDoc and docs/public-api.md."
+        ],
+        "serialization_contract": "Existing manifest generations, canonical byte records and public value/report shapes remain SDK-owned; see resources/contract/generations.json and source-derived API reference.",
+        "compatibility": "New owner-bound Studio target in SDK 0.4. Existing manifest schemas retain their previous semantics."
+      },
+      {
         "old_fqcn": "Kumwe\\Extension\\Spi\\Contribution\\TranslationSetItemAssociation",
         "new_fqcn": "Kumwe\\Extension\\Spi\\Contribution\\TranslationSetItemAssociation",
         "source_path": "src/Spi/Contribution/TranslationSetItemAssociation.php",
@@ -2296,10 +2321,10 @@
     "examples": [
       "examples/direct-construction.php"
     ],
-    "changelog_record": "CHANGELOG.md 0.3.7"
+    "changelog_record": "CHANGELOG.md 0.4.0"
   },
   "release_expectations": {
-    "version_policy": "Exact pre-1.0 canonical dependency pins; SDK 0.3 preserves the existing 96 owned public exports while removing duplicate declarations now owned by extracted packages.",
+    "version_policy": "Exact pre-1.0 canonical dependency pins; SDK 0.4 adds the Studio target contract while preserving previous schemas and exports.",
     "expected_artifact_types": [
       "GitHub source ZIP",
       "Composer archive"
@@ -2319,7 +2344,7 @@
     "completion_claim": false
   },
   "decisions": [
-    "All 96 exports remain governed; exactly two documented PHPUnit bridge types are optional for no-dev consumers.",
+    "All 97 exports remain governed; exactly two documented PHPUnit bridge types are optional for no-dev consumers.",
     "Runtime and generated production PHP APIs require an injected canonical encoder contract; the optional CLI and development toolchain use the verified native adapter.",
     "Direct construction expresses operation and authority boundaries; no ambient provider is registered.",
     "This source record describes the package contract; independent release attestations identify actual published bytes."
@@ -2333,7 +2358,7 @@
     "consumer_repository": "https://github.com/kumwe/app",
     "dependency_or_native_change": "Install the independently qualified exact SDK/package graph and provision the qualified native tuple for the optional CLI and development toolchain.",
     "namespace_or_api_replacements": [
-      "Review docs/canonical-package-migration.json for duplicate SDK symbols moved to their canonical owners; retain all 96 current SDK exports."
+      "Review docs/canonical-package-migration.json for duplicate SDK symbols moved to their canonical owners; retain all 97 current SDK exports."
     ],
     "files_to_update": [
       "Consumer composer.json and composer.lock",
@@ -2375,7 +2400,7 @@ and [Packagist](https://packagist.org/packages/kumwe/extension-sdk).
 
 ## Public API and responsibility
 
-The [API reference](public-api.md) describes the 96 SDK exports. Signed manifests define declarations;
+The [API reference](public-api.md) describes the 97 SDK exports. Signed manifests define declarations;
 bindings satisfy declared IDs. The SDK reports package facts and leaves admission, authorization,
 activation, persistence and execution policy to the host.
 

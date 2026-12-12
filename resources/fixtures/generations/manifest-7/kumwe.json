@@ -1,0 +1,47 @@
+{
+  "schema": 7,
+  "name": "kumwe/contract-manifest-seven",
+  "type": "component",
+  "version": "1.0.0",
+  "provider": "KumweContract\\ManifestSeven\\Provider",
+  "autoload": {
+    "psr-4": {
+      "KumweContract\\ManifestSeven\\": "src/"
+    }
+  },
+  "requires": {
+    "kumwe": "^2.0.0",
+    "php": "^8.5.0"
+  },
+  "contributions": {
+    "version": 5,
+    "composition": {
+      "documents": [
+        {
+          "kind": "block-definition",
+          "canonical": "{\"accessibility\":{\"accessibleName\":\"not-applicable\",\"category\":\"structural\",\"keyboard\":{\"defaultMessage\":\"Items follow the Blueprint reading order and can be moved through the outline.\",\"key\":\"kumwe.contract-manifest-seven/grid-keyboard\"},\"outputChecks\":[\"kumwe.contract-manifest-seven/reading-order\"],\"reducedMotion\":\"not-applicable\"},\"category\":\"kumwe.contract-manifest-seven/layout\",\"contractVersion\":\"0.1-draft\",\"editingModes\":[\"blueprint\",\"content\"],\"icon\":{\"kind\":\"symbol\",\"value\":\"grid\"},\"kind\":\"block-definition\",\"label\":{\"defaultMessage\":\"Grid\",\"key\":\"kumwe.contract-manifest-seven/grid\"},\"owner\":{\"id\":\"kumwe.contract-manifest-seven/catalog\",\"version\":\"1.0.0\"},\"ports\":[],\"propertySchema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"additionalProperties\":false,\"properties\":{\"collapse\":{\"enum\":[\"preserve\",\"wrap\",\"stack\"]},\"columns\":{\"maximum\":12,\"minimum\":1,\"type\":\"integer\"}},\"required\":[\"columns\",\"collapse\"],\"type\":\"object\"},\"rendererRequirements\":[{\"capability\":\"kumwe.contract-manifest-seven/grid\",\"surface\":\"web\",\"versions\":\"^1.0.0\"},{\"capability\":\"kumwe.contract-manifest-seven/grid\",\"surface\":\"preview\",\"versions\":\"^1.0.0\"}],\"revision\":\"grid-block-r1\",\"slots\":[{\"accepts\":{\"types\":[\"kumwe.contract-manifest-seven/grid\"]},\"id\":\"items\",\"label\":{\"defaultMessage\":\"Items\",\"key\":\"kumwe.contract-manifest-seven/grid-items\"},\"maximum\":100,\"minimum\":0,\"ordered\":true}],\"themeControls\":[\"gap\",\"alignment\",\"surface\"],\"type\":\"kumwe.contract-manifest-seven/grid\",\"version\":\"1.0.0\"}"
+        },
+        {
+          "kind": "pattern",
+          "canonical": "{\"blockDependencies\":[{\"revision\":\"grid-block-r1\",\"type\":\"kumwe.contract-manifest-seven/grid\",\"version\":\"1.0.0\"}],\"contractVersion\":\"0.1-draft\",\"description\":{\"defaultMessage\":\"Two columns that stack on narrow screens.\",\"key\":\"kumwe.contract-manifest-seven/two-columns-help\"},\"id\":\"kumwe.contract-manifest-seven/two-columns\",\"kind\":\"pattern\",\"label\":{\"defaultMessage\":\"Two columns\",\"key\":\"kumwe.contract-manifest-seven/two-columns\"},\"owner\":{\"id\":\"kumwe.contract-manifest-seven/catalog\",\"version\":\"1.0.0\"},\"revision\":\"two-columns-r1\",\"roots\":[{\"authoring\":{\"mode\":\"structural\"},\"bindings\":{},\"id\":\"grid-p\",\"properties\":{\"collapse\":\"stack\",\"columns\":2},\"slots\":{\"items\":[]},\"type\":\"kumwe.contract-manifest-seven/grid\",\"version\":\"1.0.0\"}],\"version\":\"1.0.0\"}"
+        }
+      ],
+      "host_bindings": [
+        {
+          "kind": "block-definition",
+          "id": "kumwe.contract-manifest-seven/grid",
+          "renderer": "kumwe.contract-manifest-seven/grid-preview"
+        },
+        {
+          "kind": "pattern",
+          "id": "kumwe.contract-manifest-seven/two-columns"
+        }
+      ],
+      "authoring_targets": [
+        {
+          "canonical": "{\"contractVersion\":\"0.1-draft\",\"contributionDependencies\":[],\"eligibility\":[\"create\",\"edit\"],\"id\":\"kumwe.contract-manifest-seven/product-content\",\"kind\":\"authoring-target\",\"label\":{\"defaultMessage\":\"Product content\",\"key\":\"kumwe.contract-manifest-seven/product-content\"},\"modes\":[\"model\",\"blueprint\",\"content\"],\"owner\":{\"id\":\"kumwe.contract-manifest-seven/catalog\",\"version\":\"1.0.0\"},\"presentationStates\":[\"inline\",\"minimized\",\"maximized\",\"fullscreen\"],\"requiredCapabilities\":[],\"resourceTypes\":[\"kumwe.contract-manifest-seven/product\"],\"saveOutcomes\":[\"save-item\"],\"startKinds\":[\"from-type\",\"existing\"],\"surface\":\"kumwe.contract-manifest-seven/product-editor\"}"
+        }
+      ]
+    }
+  }
+}

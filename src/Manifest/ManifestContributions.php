@@ -27,6 +27,7 @@ use Kumwe\Extension\Spi\Contribution\CompositionHostBinding;
 use Kumwe\Extension\Spi\Contribution\CompositionInspectorDeclaration;
 use Kumwe\Extension\Spi\Contribution\CompositionMigrationDeclaration;
 use Kumwe\Extension\Spi\Contribution\CompositionPatternDeclaration;
+use Kumwe\Extension\Spi\Contribution\StudioAuthoringTarget;
 use Kumwe\Contribution\ContributionDefinition;
 use Kumwe\Contribution\ContributionOwner;
 use Kumwe\Portal\Contract\PortalRouteDefinition;
@@ -79,6 +80,9 @@ final readonly class ManifestContributions
      */
     public const int CANONICAL_COMPOSITION_SPI_VERSION = 4;
 
+    /** Schema 7 adds signed Studio targets without expanding the six contribution kinds. @since 0.4.0 */
+    public const int AUTHORING_SPI_VERSION = 5;
+
     /**
      * Recognised capability and resource-policy lifecycle values, `active` being the default.
      *
@@ -125,6 +129,7 @@ final readonly class ManifestContributions
      * @param  array<string, CompositionMigrationDeclaration> $compositionMigrations Migrations by id.
      * @param  array<string, CanonicalCompositionDocument>     $canonicalCompositionDocuments Documents by kind and id.
      * @param  array<string, CompositionHostBinding>           $compositionHostBindings Host bindings by id.
+     * @param  array<string, StudioAuthoringTarget>            $studioAuthoringTargets Signed targets by id.
      * @param  array<string, int>                            $counts           Declared entries per surface.
      * @param  array<string, mixed>                          $declarations     Validated contribution object.
      *
@@ -156,6 +161,7 @@ final readonly class ManifestContributions
         private array $compositionMigrations = [],
         private array $canonicalCompositionDocuments = [],
         private array $compositionHostBindings = [],
+        private array $studioAuthoringTargets = [],
         private array $counts = [],
         private array $declarations = [],
     ) {
@@ -167,7 +173,7 @@ final readonly class ManifestContributions
      *
      * @param   ExtensionIdentifier   $extension       Declaring package identity.
      * @param   array<string, mixed>  $data            Decoded `contributions` object.
-     * @param   int                   $manifestSchema  Manifest schema generation, 2 through 6.
+     * @param   int                   $manifestSchema  Manifest schema generation, 2 through 7.
      *
      * @return  self  Parsed, indexed and counted declaration set.
      *
@@ -179,14 +185,15 @@ final readonly class ManifestContributions
      */
     public static function fromManifest(CanonicalEncoder $canonicalEncoder, ExtensionIdentifier $extension, array $data, int $manifestSchema = 3): self
     {
-        if (!in_array($manifestSchema, [2, 3, 4, 5, 6], true)) {
+        if (!in_array($manifestSchema, [2, 3, 4, 5, 6, 7], true)) {
             throw new InvalidArgumentException(
-                'Typed extension contributions require manifest schema 2, 3, 4, 5, or 6.',
+                'Typed extension contributions require manifest schema 2, 3, 4, 5, 6, or 7.',
             );
         }
         $data = self::object($data, 'contributions');
         self::knownKeys($data, ExtensionManifestGrammar::contributionKeys($manifestSchema), 'contributions');
         $expectedSpi = match (true) {
+            $manifestSchema === 7 => self::AUTHORING_SPI_VERSION,
             $manifestSchema >= 6 => self::CANONICAL_COMPOSITION_SPI_VERSION,
             $manifestSchema >= 5 => self::COMPOSITION_SPI_VERSION,
             $manifestSchema >= 4 => self::CURRENT_SPI_VERSION,
@@ -513,6 +520,17 @@ final readonly class ManifestContributions
             'composition.migrations' => count($compositionMigrations),
         ];
 
+        $targets = [];
+        if (array_key_exists('authoring_targets', $composition)) {
+            foreach (self::objects($composition['authoring_targets'], 'contributions.composition.authoring_targets') as $item) {
+                self::knownKeys($item, ['canonical'], 'Studio authoring target');
+                $canonical = $item['canonical'] ?? null;
+                if (!is_string($canonical)) {
+                    throw new InvalidArgumentException('A Studio target must carry its canonical JSON string.');
+                }
+                $targets[] = new StudioAuthoringTarget($extension, $canonical);
+            }
+        }
         $documents = [];
         $hostBindings = [];
         if ($manifestSchema >= 6) {
@@ -652,6 +670,7 @@ final readonly class ManifestContributions
             ...$compositionCounts,
             'composition.documents' => count($documents),
             'composition.host_bindings' => count($hostBindings),
+            'composition.authoring_targets' => count($targets),
         ], static fn (int $count): bool => $count > 0);
 
         return new self(
@@ -680,6 +699,7 @@ final readonly class ManifestContributions
             compositionMigrations: $compositionMigrations,
             canonicalCompositionDocuments: $documents,
             compositionHostBindings: $hostBindings,
+            studioAuthoringTargets: self::indexDefinitions($targets, 'Studio authoring target'),
             counts: $counts,
             declarations: $data,
         );
@@ -1005,7 +1025,7 @@ final readonly class ManifestContributions
         return $this->compositionMigrations[$identifier] ?? null;
     }
 
-    /** @return list<CanonicalCompositionDocument> Canonical schema-six Studio documents. @since 0.2.0 */
+    /** @return list<CanonicalCompositionDocument> Canonical Studio documents. @since 0.2.0 */
     public function canonicalCompositionDocuments(): array
     {
         return array_values($this->canonicalCompositionDocuments);
@@ -1031,6 +1051,18 @@ final readonly class ManifestContributions
     public function compositionHostBinding(string $identifier): ?CompositionHostBinding
     {
         return $this->compositionHostBindings[$identifier] ?? null;
+    }
+
+    /** @return list<StudioAuthoringTarget> Signed Studio targets ordered by identifier. @since 0.4.0 */
+    public function studioAuthoringTargets(): array
+    {
+        return array_values($this->studioAuthoringTargets);
+    }
+
+    /** @param string $identifier Exact owner-qualified target identifier. @since 0.4.0 */
+    public function studioAuthoringTarget(string $identifier): ?StudioAuthoringTarget
+    {
+        return $this->studioAuthoringTargets[$identifier] ?? null;
     }
 
     /**

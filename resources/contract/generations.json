@@ -1,7 +1,7 @@
 {
     "format": "kumwe-extension-sdk-generations-v1",
     "package": "kumwe/extension-sdk",
-    "release_line": "0.3",
+    "release_line": "0.4",
     "authority": "resources/fixtures/generations and the canonical SDK manifest parser",
     "note": "Canonical SDK generations. The signed manifest is the sole declaration source; providers bind executable implementations only to validated identifiers.",
     "classification": "contract/classification.json",
@@ -42,7 +42,8 @@
         "composition.design_vocabularies",
         "composition.migrations",
         "composition.documents",
-        "composition.host_bindings"
+        "composition.host_bindings",
+        "composition.authoring_targets"
     ],
     "manifest_generations": [
         {
@@ -187,6 +188,27 @@
                 ]
             },
             "surface_digest": "e1f6317fe0da5031947cd58d2ec1729851b701a8d0ed2593b7e86c91829c0af6"
+        },
+        {
+            "id": "manifest-7",
+            "schema": 7,
+            "contribution_spi": 5,
+            "fixture": "fixtures/generations/manifest-7",
+            "identifier": "kumwe/contract-manifest-seven",
+            "provider": "KumweContract\\ManifestSeven\\Provider",
+            "manifest_sha256": "7f5b6c12f7920c284dd26d951d71af25aa474f38b98e25cc9478fc4bd63c5d3b",
+            "fixture_sha256": "2602f022f88367c9d6fd0a424419901404c64df1cdc61034daf40d4929aef33d",
+            "surface_counts": {
+                "composition.documents": 2,
+                "composition.host_bindings": 2,
+                "composition.authoring_targets": 1
+            },
+            "executable_bindings": {
+                "studio_preview_renderer": [
+                    "kumwe.contract-manifest-seven/grid-preview"
+                ]
+            },
+            "surface_digest": "8caa8e1dc07b35bf75ac513bb2d00509ae87b9a1d9ea37acd0aec1bffd3b8681"
         }
     ],
     "spi_generations": [
@@ -338,6 +360,47 @@
                 "composition.host_bindings"
             ],
             "surface_digest": "b43941b254c87debf07e295478216bd5d9637b953eb916a17eb86755d7da256c"
+        },
+        {
+            "id": "contribution-spi-5",
+            "version": 5,
+            "manifest_schemas": [
+                7
+            ],
+            "surfaces": [
+                "capabilities",
+                "resource_policies",
+                "administrator.workspaces",
+                "administrator.navigation",
+                "administrator.routes",
+                "administrator.views",
+                "portal.workspaces",
+                "portal.navigation",
+                "portal.routes",
+                "portal.templates",
+                "interface.surfaces",
+                "business.field_types",
+                "business.field_presentations",
+                "business.definitions",
+                "business.view_handlers",
+                "business.action_handlers",
+                "integration.event_schemas",
+                "integration.domain_listeners",
+                "integration.consumers",
+                "integration.jobs",
+                "integration.queues",
+                "integration.schedules",
+                "integration.projections",
+                "integration.reports",
+                "integration.webhooks",
+                "integration.rate_providers",
+                "integration.unit_converters",
+                "content.translation_groups",
+                "composition.documents",
+                "composition.host_bindings",
+                "composition.authoring_targets"
+            ],
+            "surface_digest": "6d6a8c29483efc563ab6c18e9ba6a590e3a39edb7d568d95d82a07eadab81832"
         }
     ],
     "scaffolds": [

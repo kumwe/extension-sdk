@@ -245,8 +245,8 @@ function verifyGenerations(string $repository, string $resources, array $generat
         $errors[] = 'generations.json differs from canonical SDK fixtures; run tools/record-contract.php.';
     }
     $entries = $generations['manifest_generations'] ?? null;
-    if (!is_array($entries) || !array_is_list($entries) || count($entries) !== 6) {
-        $errors[] = 'Exactly six canonical manifest generations must be recorded.';
+    if (!is_array($entries) || !array_is_list($entries) || count($entries) !== 7) {
+        $errors[] = 'Exactly seven canonical manifest generations must be recorded.';
         return;
     }
     foreach ($entries as $offset => $entry) {
@@ -294,8 +294,8 @@ function verifyGenerations(string $repository, string $resources, array $generat
         }
     }
     $spiEntries = $generations['spi_generations'] ?? null;
-    if (!is_array($spiEntries) || !array_is_list($spiEntries) || count($spiEntries) !== 4) {
-        $errors[] = 'Exactly four canonical contribution SPI generations must be recorded.';
+    if (!is_array($spiEntries) || !array_is_list($spiEntries) || count($spiEntries) !== 5) {
+        $errors[] = 'Exactly five canonical contribution SPI generations must be recorded.';
         return;
     }
     foreach ($spiEntries as $entry) {

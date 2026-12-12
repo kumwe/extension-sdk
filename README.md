@@ -8,6 +8,7 @@
 `kumwe/extension-sdk` is the canonical author-facing contract for Kumwe extensions. It provides:
 
 - strict, versioned manifest parsing and a canonical contribution graph;
+- [owner-bound Studio targets](docs/host-integration.md#studio-authoring-targets) for extension resources;
 - host-neutral SPI types for executable extension bindings;
 - independently reusable scaffold, build, inspection, signing and conformance components; and
 - SDK-owned public API, generation and resource records verified on every build.

@@ -230,12 +230,13 @@ public function __toString(): string;
  * collection is checked for shape and bounded in size, and every autoload prefix, migration class,
  * capability identifier, and asset path is matched against a grammar before it is stored, so the
  * installer, the runtime loader, and the contribution registrar all read manifest data without
- * re-checking it. Five schema revisions are accepted: schema 1 predates typed shell contributions and
+ * re-checking it. Schema 1 predates typed shell contributions and
  * is given an empty contribution set, schema 2 adds closed typed shell/business declarations, and schema
  * 3 adds signed field-presentation and custom business view/action contracts while leaving schema 2's
  * accepted contribution grammar unchanged. Schema 4 adds contribution SPI 2 durable events, automation,
  * projections, reports, and outbound adapters; schema 5 adds the SPI 3 declarative composition
- * contributions. Strict manifests keep `permissions` identical to their contributed capabilities.
+ * contributions. Schema 6 uses canonical Studio documents. Schema 7 adds owner-bound Studio targets.
+ * Strict manifests keep permission identifiers identical to their contributed capabilities.
  *
  * @since  0.1.0
  */
@@ -263,7 +264,7 @@ public function __toString(): string;
      * @param   array<mixed>               $events                 Event declaration objects, at most 256.
      * @param   array<mixed>               $assets                 Package-relative asset paths, at most 512.
      * @param   ?ManifestContributions     $contributions          Strict contributions; null selects schema-one.
-     * @param   int                        $schemaVersion          Manifest schema revision; 1 through 6 are supported.
+     * @param   int                        $schemaVersion          Manifest schema revision; 1 through 7 are supported.
      * @param   ?TemplateKisCompatibility  $templateCompatibility  Closed KIS compatibility contract for templates.
      *
      * @throws  InvalidArgumentException  When the schema is unsupported or any declared value fails its check.
@@ -316,7 +317,7 @@ public static function fromJson(Kumwe\CanonicalJson\CanonicalEncoder $canonicalE
 /**
      * Report which manifest revision the package was written against.
      *
-     * @return  int  1 for the frozen first schema through 6 for canonical composition contributions.
+     * @return  int  1 for the frozen first schema through 7 for owner-bound Studio targets.
      *
      * @since   0.1.0
      */
@@ -650,7 +651,7 @@ public static function tryFrom(string|int $value): ?static;
      *
      * @param   ExtensionIdentifier   $extension       Declaring package identity.
      * @param   array<string, mixed>  $data            Decoded `contributions` object.
-     * @param   int                   $manifestSchema  Manifest schema generation, 2 through 6.
+     * @param   int                   $manifestSchema  Manifest schema generation, 2 through 7.
      *
      * @return  self  Parsed, indexed and counted declaration set.
      *
@@ -1069,7 +1070,7 @@ public function compositionMigration(string $identifier): ?Kumwe\Extension\Spi\C
 
 ### canonicalCompositionDocuments
 
-/** @return list<CanonicalCompositionDocument> Canonical schema-six Studio documents. @since 0.2.0 */
+/** @return list<CanonicalCompositionDocument> Canonical Studio documents. @since 0.2.0 */
 
 ```php
 public function canonicalCompositionDocuments(): array;
@@ -1101,6 +1102,22 @@ public function compositionHostBindings(): array;
 
 ```php
 public function compositionHostBinding(string $identifier): ?Kumwe\Extension\Spi\Contribution\CompositionHostBinding;
+```
+
+### studioAuthoringTargets
+
+/** @return list<StudioAuthoringTarget> Signed Studio targets ordered by identifier. @since 0.4.0 */
+
+```php
+public function studioAuthoringTargets(): array;
+```
+
+### studioAuthoringTarget
+
+/** @param string $identifier Exact owner-qualified target identifier. @since 0.4.0 */
+
+```php
+public function studioAuthoringTarget(string $identifier): ?Kumwe\Extension\Spi\Contribution\StudioAuthoringTarget;
 ```
 
 ### executableBindingRequirements
@@ -1214,6 +1231,9 @@ public function toArray(): array;
      */
 
 - `CANONICAL_COMPOSITION_SPI_VERSION = 4`
+/** Schema 7 adds signed Studio targets without expanding the six contribution kinds. @since 0.4.0 */
+
+- `AUTHORING_SPI_VERSION = 5`
 
 ## Kumwe\Extension\Manifest\ManifestIdentifierPolicies
 
@@ -5706,6 +5726,71 @@ public static function tryFrom(string|int $value): ?static;
      */
 
 - `Reference = \Kumwe\Extension\Spi\Contribution\CompositionPropertyType::Reference`
+
+## Kumwe\Extension\Spi\Contribution\StudioAuthoringTarget
+
+/**
+ * Signed Studio target declaration for a resource owned by an extension.
+ *
+ * The host resolves capabilities, dependencies, activation, site and resource authority at launch.
+ * Neither a declaration nor its optional layout options create grants or executable bindings.
+ *
+ * @since 0.4.0
+ */
+
+### __construct
+
+/**
+     * @param ExtensionIdentifier $extension Package declaring the target.
+     * @param string $canonical Signed canonical JSON of the Studio authoring-target declaration.
+     *
+     * @throws InvalidArgumentException When the schema, canonical bytes or owner identity is invalid.
+     *
+     * @since 0.4.0
+     */
+
+```php
+public function __construct(Kumwe\Extension\Manifest\ExtensionIdentifier $extension, string $canonical);
+```
+
+### identifier
+
+/** Owner-qualified Studio target identity. @since 0.4.0 */
+
+```php
+public function identifier(): string;
+```
+
+### document
+
+/**
+     * Return a separate object graph for each reader of the signed target.
+     *
+     * @return stdClass Canonical Studio declaration.
+     * @throws LogicException If previously validated target bytes cannot be decoded.
+     * @since 0.4.0
+     */
+
+```php
+public function document(): stdClass;
+```
+
+### toArray
+
+/**
+     * @return array{canonical: string} Exact entry signed by the contributing package.
+     * @since 0.4.0
+     */
+
+```php
+public function toArray(): array;
+```
+
+### Public properties
+
+
+
+- `readonly string $canonical`
 
 ## Kumwe\Extension\Spi\Contribution\TranslationSetItemAssociation
 

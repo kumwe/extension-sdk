@@ -1,7 +1,7 @@
 {
     "schema": "kumwe-public-api-details/v1",
     "package": "kumwe/extension-sdk",
-    "release": "0.3.7",
+    "release": "0.4.0",
     "namespace": "Kumwe\\Extension\\",
     "symbols": [
         {
@@ -1055,6 +1055,27 @@
                     "return": "?Kumwe\\Extension\\Spi\\Contribution\\CompositionHostBinding"
                 },
                 {
+                    "name": "studioAuthoringTargets",
+                    "static": false,
+                    "parameters": [],
+                    "return": "array"
+                },
+                {
+                    "name": "studioAuthoringTarget",
+                    "static": false,
+                    "parameters": [
+                        {
+                            "name": "identifier",
+                            "type": "string",
+                            "optional": false,
+                            "default": null,
+                            "variadic": false,
+                            "reference": false
+                        }
+                    ],
+                    "return": "?Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget"
+                },
+                {
                     "name": "executableBindingRequirements",
                     "static": false,
                     "parameters": [],
@@ -1090,13 +1111,15 @@
                 "SPI_VERSION",
                 "CURRENT_SPI_VERSION",
                 "COMPOSITION_SPI_VERSION",
-                "CANONICAL_COMPOSITION_SPI_VERSION"
+                "CANONICAL_COMPOSITION_SPI_VERSION",
+                "AUTHORING_SPI_VERSION"
             ],
             "constant_values": {
                 "SPI_VERSION": "1",
                 "CURRENT_SPI_VERSION": "2",
                 "COMPOSITION_SPI_VERSION": "3",
-                "CANONICAL_COMPOSITION_SPI_VERSION": "4"
+                "CANONICAL_COMPOSITION_SPI_VERSION": "4",
+                "AUTHORING_SPI_VERSION": "5"
             }
         },
         {
@@ -5098,6 +5121,62 @@
                 "Choice": "\\Kumwe\\Extension\\Spi\\Contribution\\CompositionPropertyType::Choice",
                 "Reference": "\\Kumwe\\Extension\\Spi\\Contribution\\CompositionPropertyType::Reference"
             }
+        },
+        {
+            "name": "Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget",
+            "kind": "class",
+            "methods": [
+                {
+                    "name": "__construct",
+                    "static": false,
+                    "parameters": [
+                        {
+                            "name": "extension",
+                            "type": "Kumwe\\Extension\\Manifest\\ExtensionIdentifier",
+                            "optional": false,
+                            "default": null,
+                            "variadic": false,
+                            "reference": false
+                        },
+                        {
+                            "name": "canonical",
+                            "type": "string",
+                            "optional": false,
+                            "default": null,
+                            "variadic": false,
+                            "reference": false
+                        }
+                    ],
+                    "return": ""
+                },
+                {
+                    "name": "identifier",
+                    "static": false,
+                    "parameters": [],
+                    "return": "string"
+                },
+                {
+                    "name": "document",
+                    "static": false,
+                    "parameters": [],
+                    "return": "stdClass"
+                },
+                {
+                    "name": "toArray",
+                    "static": false,
+                    "parameters": [],
+                    "return": "array"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "canonical",
+                    "type": "string",
+                    "readonly": true
+                }
+            ],
+            "constants": [],
+            "constant_values": []
         },
         {
             "name": "Kumwe\\Extension\\Spi\\Contribution\\TranslationSetItemAssociation",

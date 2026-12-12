@@ -75,7 +75,7 @@ function recordPublicApi(string $root): array
     return [
         'format' => 'kumwe-extension-sdk-public-api-v1',
         'package' => 'kumwe/extension-sdk',
-        'release_line' => '0.3',
+        'release_line' => '0.4',
         'authority' => 'SDK source under src/; Support is internal.',
         'note' => 'Canonical package-owned API. Type membership and source digests are recorded from this repository only.',
         'public_namespaces' => [
@@ -142,10 +142,11 @@ function recordGenerations(string $root): array
         'composition.migrations',
         'composition.documents',
         'composition.host_bindings',
+        'composition.authoring_targets',
     ];
 
     $manifestGenerations = [];
-    for ($schema = 1; $schema <= 6; $schema++) {
+    for ($schema = 1; $schema <= 7; $schema++) {
         $fixture = sprintf('fixtures/generations/manifest-%d', $schema);
         $absolute = $root . '/resources/' . $fixture;
         $manifestBytes = requiredBytes($absolute . '/kumwe.json');
@@ -159,6 +160,7 @@ function recordGenerations(string $root): array
                 4 => 2,
                 5 => 3,
                 6 => 4,
+                7 => 5,
             },
             'fixture' => $fixture,
             'identifier' => $manifest['name'] ?? null,
@@ -175,8 +177,11 @@ function recordGenerations(string $root): array
     $spiSurfaces = [
         1 => array_slice($surfaces, 0, 16),
         2 => array_slice($surfaces, 0, 28),
-        3 => array_values(array_diff($surfaces, ['composition.documents', 'composition.host_bindings'])),
+        3 => array_values(array_diff($surfaces, [
+            'composition.documents', 'composition.host_bindings', 'composition.authoring_targets',
+        ])),
         4 => array_values(array_diff($surfaces, [
+            'composition.authoring_targets',
             'composition.blocks',
             'composition.patterns',
             'composition.field_controls',
@@ -185,7 +190,8 @@ function recordGenerations(string $root): array
             'composition.migrations',
         ])),
     ];
-    $spiSchemas = [1 => [2, 3], 2 => [4], 3 => [5], 4 => [6]];
+    $spiSurfaces[5] = [...$spiSurfaces[4], 'composition.authoring_targets'];
+    $spiSchemas = [1 => [2, 3], 2 => [4], 3 => [5], 4 => [6], 5 => [7]];
     $spiGenerations = [];
     foreach ($spiSchemas as $version => $schemas) {
         $entry = [
@@ -201,7 +207,7 @@ function recordGenerations(string $root): array
     return [
         'format' => 'kumwe-extension-sdk-generations-v1',
         'package' => 'kumwe/extension-sdk',
-        'release_line' => '0.3',
+        'release_line' => '0.4',
         'authority' => 'resources/fixtures/generations and the canonical SDK manifest parser',
         'note' => 'Canonical SDK generations. The signed manifest is the sole declaration source; providers bind executable implementations only to validated identifiers.',
         'classification' => 'contract/classification.json',
@@ -247,7 +253,7 @@ function recordResourcePin(string $root): array
     return [
         'format' => 'kumwe-extension-sdk-resource-pin-v2',
         'package' => 'kumwe/extension-sdk',
-        'release_line' => '0.3',
+        'release_line' => '0.4',
         'note' => 'SDK-owned digest inventory. It proves the canonical resources shipped by this package and names no host repository as an authority.',
         'files' => $files,
     ];

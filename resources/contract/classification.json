@@ -1,7 +1,7 @@
 {
     "format": "kumwe-extension-sdk-public-api-v1",
     "package": "kumwe/extension-sdk",
-    "release_line": "0.3",
+    "release_line": "0.4",
     "authority": "SDK source under src/; Support is internal.",
     "note": "Canonical package-owned API. Type membership and source digests are recorded from this repository only.",
     "public_namespaces": [
@@ -59,7 +59,7 @@
             "type": "Kumwe\\Extension\\Manifest\\ExtensionManifest",
             "kind": "class",
             "path": "src/Manifest/ExtensionManifest.php",
-            "source_sha256": "6f91749067080159a6f3cc7b6ea15f240795ff9b9f952e718d8b6749a20c6e30"
+            "source_sha256": "cbcd4753a02067c5858562557de3307bf6d27f24e45e577541680f23c04ffe45"
         },
         {
             "type": "Kumwe\\Extension\\Manifest\\ExtensionType",
@@ -71,13 +71,13 @@
             "type": "Kumwe\\Extension\\Manifest\\ManifestContributions",
             "kind": "class",
             "path": "src/Manifest/ManifestContributions.php",
-            "source_sha256": "1eee36f56611d621731030ed96287c8c2c2685434aee55ae902faff2be662971"
+            "source_sha256": "47464e1a05a55de343d4b85536ab386273ed9d81ac8e4d634b4c1cb4f456fb48"
         },
         {
             "type": "Kumwe\\Extension\\Manifest\\ManifestIdentifierPolicies",
             "kind": "class",
             "path": "src/Manifest/ManifestIdentifierPolicies.php",
-            "source_sha256": "0a83cba0c0b43c6858d65bf19e35685df64c59f9291d6753da63ca1c425524db"
+            "source_sha256": "eb0050eaf370db1af12d92cb4de73bee98dc57bbdc1ed7e85248e8078bc37dd6"
         },
         {
             "type": "Kumwe\\Extension\\Manifest\\SemanticVersion",
@@ -438,6 +438,12 @@
             "kind": "enum",
             "path": "src/Spi/Contribution/CompositionPropertyType.php",
             "source_sha256": "024641e334d4cfc089badd2d61c71fc9e404fd596e652209e9eeb480aee7d831"
+        },
+        {
+            "type": "Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget",
+            "kind": "class",
+            "path": "src/Spi/Contribution/StudioAuthoringTarget.php",
+            "source_sha256": "7b30dc749d0c4ce5abee00e5067b904336ee76f16cd2ea84ef36944ae5dbeabd"
         },
         {
             "type": "Kumwe\\Extension\\Spi\\Contribution\\TranslationSetItemAssociation",

@@ -1,4 +1,4 @@
-# Kumwe Extension SDK 0.3 contract
+# Kumwe Extension SDK 0.4 contract
 
 This directory records the canonical author-facing contract owned by `kumwe/extension-sdk`. It is
 generated and verified from this repository. No host repository, copied namespace, compatibility alias,
@@ -51,6 +51,9 @@ verified at the boundary before any record read or executable callback.
 - Schema 5 uses contribution SPI 3 and carries the frozen typed composition declaration vocabulary.
 - Schema 6 uses contribution SPI 4 and replaces the schema-5 composition vocabulary with exact canonical
   Studio documents plus separate bounded host bindings.
+- Schema 7 uses contribution SPI 5. It preserves the six canonical document kinds and adds an
+  optional `composition.authoring_targets` list. Each entry contains only `canonical`, the signed
+  canonical JSON string of an extension-owned Studio authoring target. No provider binding is added.
 
 Every retained fixture under `resources/fixtures/generations/` is an SDK-native package. Its provider,
 tests, and templates import canonical dependency namespaces only. `generations.json` records the exact

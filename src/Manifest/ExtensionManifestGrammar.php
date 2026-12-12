@@ -26,7 +26,7 @@ final class ExtensionManifestGrammar
      *
      * @param   int  $schema  Manifest schema generation.
      *
-     * @return  list<string>  Closed root key set for schemas 2 through 6; empty for schema 1.
+     * @return  list<string>  Closed root key set for schemas 2 through 7; empty for schema 1.
      *
      * @since   0.1.0
      */
@@ -170,7 +170,8 @@ final class ExtensionManifestGrammar
         // Schema 5's paraphrase vocabulary is frozen; schema 6 replaces it with canonical Studio
         // documents plus their separate bounded host bindings, never mixing the two grammars.
         return match (true) {
-            $schema >= 6 => ['documents', 'host_bindings'],
+            $schema === 7 => ['documents', 'host_bindings', 'authoring_targets'],
+            $schema === 6 => ['documents', 'host_bindings'],
             $schema === 5
                 => ['blocks', 'patterns', 'field_controls', 'inspectors', 'design_vocabularies', 'migrations'],
             default => [],
@@ -188,7 +189,7 @@ final class ExtensionManifestGrammar
      */
     private static function assertSchema(int $schema): void
     {
-        if (!in_array($schema, [1, 2, 3, 4, 5, 6], true)) {
+        if (!in_array($schema, [1, 2, 3, 4, 5, 6, 7], true)) {
             throw new InvalidArgumentException('The extension manifest schema is unsupported.');
         }
     }

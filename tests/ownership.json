@@ -266,7 +266,7 @@
     "Kumwe\\Extension\\Package\\PackageFinding": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly",
-        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllSixVendoredGenerations"
+        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllVendoredGenerations"
       ],
       "boundary": [
         "Kumwe\\Extension\\Tests\\Case\\PackageEvidenceInspectorTest::testProvenanceCannotBindToInvalidInventory",
@@ -277,7 +277,7 @@
     "Kumwe\\Extension\\Package\\PackageLimits": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly",
-        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllSixVendoredGenerations"
+        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllVendoredGenerations"
       ],
       "boundary": [
         "Kumwe\\Extension\\Tests\\Case\\PackageDeterminismTest::testAttestationsRejectNoncanonicalJsonOrdering",
@@ -699,6 +699,17 @@
       ],
       "note": "Exercised through the owning public collaborator Kumwe\\Extension\\Manifest\\ManifestContributions; public signature pinning runs separately."
     },
+    "Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget": {
+      "behavior": [
+        "Kumwe\\Extension\\Tests\\Case\\StudioAuthoringTargetTest::testTargetPreservesSignedStateAndAddsNoExecutableAuthority",
+        "Kumwe\\Extension\\Tests\\Case\\StudioAuthoringTargetTest::testFixturePatternLocksItsOwnGrid"
+      ],
+      "boundary": [
+        "Kumwe\\Extension\\Tests\\Case\\StudioAuthoringTargetTest::testRefusesForeignAndReservedNamespaces",
+        "Kumwe\\Extension\\Tests\\Case\\StudioAuthoringTargetTest::testManifestRefusesAmbiguousAndMalformedTargets"
+      ],
+      "note": "Studio targets declare extension-owned resources. The host alone authorizes access."
+    },
     "Kumwe\\Extension\\Spi\\Contribution\\TranslationSetItemAssociation": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\SpiPortTest::testContributionOwnerBoundsItsNamespace",
@@ -824,7 +835,7 @@
     "Kumwe\\Extension\\Toolchain\\DeterministicPackageBuilder": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly",
-        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllSixVendoredGenerations"
+        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllVendoredGenerations"
       ],
       "boundary": [
         "Kumwe\\Extension\\Tests\\Case\\PackageDeterminismTest::testAttestationsRejectNoncanonicalJsonOrdering",
@@ -857,7 +868,7 @@
     "Kumwe\\Extension\\Toolchain\\ExtensionPackageConformance": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly",
-        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllSixVendoredGenerations"
+        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllVendoredGenerations"
       ],
       "boundary": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly"
@@ -876,7 +887,7 @@
     "Kumwe\\Extension\\Toolchain\\LifecycleConformanceReport": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly",
-        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllSixVendoredGenerations"
+        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllVendoredGenerations"
       ],
       "boundary": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly"
@@ -897,7 +908,7 @@
     "Kumwe\\Extension\\Toolchain\\PackageBuildResult": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly",
-        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllSixVendoredGenerations"
+        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllVendoredGenerations"
       ],
       "boundary": [
         "Kumwe\\Extension\\Tests\\Case\\PackageDeterminismTest::testAttestationsRejectNoncanonicalJsonOrdering",
@@ -919,7 +930,7 @@
     "Kumwe\\Extension\\Toolchain\\PackageInspector": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly",
-        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllSixVendoredGenerations"
+        "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllVendoredGenerations"
       ],
       "boundary": [
         "Kumwe\\Extension\\Tests\\Case\\PackageDeterminismTest::testAttestationsRejectNoncanonicalJsonOrdering",
@@ -999,7 +1010,7 @@
     "rationale": "SDK owns signed manifest/generation fixtures, executable scaffold fixtures and neutral static/lifecycle conformance adapter tests. Actual host installation and trust remain App-owned.",
     "tests": [
       "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testComposerDeclaresCanonicalLibraryDependenciesOnly",
-      "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllSixVendoredGenerations",
+      "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadePassesAllVendoredGenerations",
       "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testFacadeReportsTheHostileCorpusAsNonconforming",
       "Kumwe\\Extension\\Tests\\Case\\ConformanceRunnerTest::testNoLibrarySourceReferencesTheHostApplication",
       "Kumwe\\Extension\\Tests\\Case\\GeneratedSourceAutoloadTest::testEveryGenerationFixtureClassAutoloadsAgainstTheSdk",

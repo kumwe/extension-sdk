@@ -18,12 +18,13 @@ use ValueError;
  * collection is checked for shape and bounded in size, and every autoload prefix, migration class,
  * capability identifier, and asset path is matched against a grammar before it is stored, so the
  * installer, the runtime loader, and the contribution registrar all read manifest data without
- * re-checking it. Five schema revisions are accepted: schema 1 predates typed shell contributions and
+ * re-checking it. Schema 1 predates typed shell contributions and
  * is given an empty contribution set, schema 2 adds closed typed shell/business declarations, and schema
  * 3 adds signed field-presentation and custom business view/action contracts while leaving schema 2's
  * accepted contribution grammar unchanged. Schema 4 adds contribution SPI 2 durable events, automation,
  * projections, reports, and outbound adapters; schema 5 adds the SPI 3 declarative composition
- * contributions. Strict manifests keep `permissions` identical to their contributed capabilities.
+ * contributions. Schema 6 uses canonical Studio documents. Schema 7 adds owner-bound Studio targets.
+ * Strict manifests keep permission identifiers identical to their contributed capabilities.
  *
  * @since  0.1.0
  */
@@ -130,7 +131,7 @@ final readonly class ExtensionManifest
      * @param   array<mixed>               $events                 Event declaration objects, at most 256.
      * @param   array<mixed>               $assets                 Package-relative asset paths, at most 512.
      * @param   ?ManifestContributions     $contributions          Strict contributions; null selects schema-one.
-     * @param   int                        $schemaVersion          Manifest schema revision; 1 through 6 are supported.
+     * @param   int                        $schemaVersion          Manifest schema revision; 1 through 7 are supported.
      * @param   ?TemplateKisCompatibility  $templateCompatibility  Closed KIS compatibility contract for templates.
      *
      * @throws  InvalidArgumentException  When the schema is unsupported or any declared value fails its check.
@@ -156,7 +157,7 @@ final readonly class ExtensionManifest
         private int $schemaVersion = 1,
         ?TemplateKisCompatibility $templateCompatibility = null,
     ) {
-        if (!in_array($schemaVersion, [1, 2, 3, 4, 5, 6], true)) {
+        if (!in_array($schemaVersion, [1, 2, 3, 4, 5, 6, 7], true)) {
             throw new InvalidArgumentException('The extension manifest schema is unsupported.');
         }
         if (
@@ -229,6 +230,21 @@ final readonly class ExtensionManifest
         }
         $this->assets = $this->pathList($assets, 'assets');
         $this->contributions = $contributions ?? ManifestContributions::fromSchemaOne($identifier);
+        if ($schemaVersion === 7 || $this->contributions->spiVersion() === ManifestContributions::AUTHORING_SPI_VERSION) {
+            if (
+                $schemaVersion !== 7
+                || $this->contributions->spiVersion() !== ManifestContributions::AUTHORING_SPI_VERSION
+                || $this->contributions->owner->identifier() !== $identifier->value()
+            ) {
+                throw new InvalidArgumentException('Manifest schema 7 requires package-owned contribution SPI 5.');
+            }
+            foreach ($this->contributions->studioAuthoringTargets() as $target) {
+                $owner = $target->document()->owner;
+                if (!$owner instanceof \stdClass || $owner->version !== (string) $version) {
+                    throw new InvalidArgumentException('A Studio target owner version must match the package version.');
+                }
+            }
+        }
         if ($type === ExtensionType::Template && $templateCompatibility === null) {
             throw new InvalidArgumentException(
                 'A template extension must declare its versioned KIS compatibility contract.',
@@ -279,8 +295,8 @@ final readonly class ExtensionManifest
         /** @var array<string, mixed> $data */
 
         $schema = $data['schema'] ?? null;
-        if (!in_array($schema, [1, 2, 3, 4, 5, 6], true)) {
-            throw new InvalidArgumentException('The extension manifest schema must be 1, 2, 3, 4, 5, or 6.');
+        if (!in_array($schema, [1, 2, 3, 4, 5, 6, 7], true)) {
+            throw new InvalidArgumentException('The extension manifest schema must be 1, 2, 3, 4, 5, 6, or 7.');
         }
         if ($schema >= 2) {
             self::assertKnownKeys($data, ExtensionManifestGrammar::manifestKeys($schema), 'The extension manifest');
@@ -423,7 +439,7 @@ final readonly class ExtensionManifest
     /**
      * Report which manifest revision the package was written against.
      *
-     * @return  int  1 for the frozen first schema through 6 for canonical composition contributions.
+     * @return  int  1 for the frozen first schema through 7 for owner-bound Studio targets.
      *
      * @since   0.1.0
      */

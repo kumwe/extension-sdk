@@ -47,7 +47,7 @@ final class PackageDeterminismTest extends TestCase
         $work = $this->workspace();
         $sources = glob(dirname(__DIR__, 2) . '/resources/fixtures/generations/manifest-*') ?: [];
         sort($sources, SORT_STRING);
-        $this->assertSame(6, count($sources), 'All six declared generations are exercised.');
+        $this->assertSame(7, count($sources), 'All seven declared generations are exercised.');
         foreach ($sources as $source) {
             $name = basename($source);
             $builder = new DeterministicPackageBuilder(self::encoder(), $this->inspector());

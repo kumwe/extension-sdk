@@ -1,7 +1,7 @@
 {
     "schema": "kumwe-package-capabilities/v1",
     "package": "kumwe/extension-sdk",
-    "release": "0.3.7",
+    "release": "0.4.0",
     "namespace": "Kumwe\\Extension\\",
     "responsibility": "Canonical extension author contracts, strict manifests, executable binding ports and host-neutral package authoring/evidence tooling.",
     "non_responsibilities": [
@@ -27,7 +27,7 @@
         {
             "id": "extension-sdk.manifest",
             "title": "Manifest parsing and canonical contribution declarations",
-            "description": "Strict schema 1\u20136 manifests, version constraints and declared contribution graphs.",
+            "description": "Strict schema 1\u20137 manifests, version constraints and declared contribution graphs.",
             "symbols": [
                 "Kumwe\\Extension\\Manifest\\ExtensionDependency",
                 "Kumwe\\Extension\\Manifest\\ExtensionIdentifier",
@@ -117,6 +117,7 @@
                 "Kumwe\\Extension\\Spi\\Contribution\\CompositionInspectorDeclaration",
                 "Kumwe\\Extension\\Spi\\Contribution\\CompositionMigrationDeclaration",
                 "Kumwe\\Extension\\Spi\\Contribution\\CompositionPatternDeclaration",
+                "Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget",
                 "Kumwe\\Extension\\Spi\\Contribution\\CompositionPropertySchema",
                 "Kumwe\\Extension\\Spi\\Contribution\\CompositionPropertyType",
                 "Kumwe\\Extension\\Spi\\Contribution\\TranslationSetItemAssociation",

@@ -40,6 +40,9 @@ final class ExecutableBindingRequirementsTest extends TestCase
             6 => [
                 'studio_preview_renderer' => ['kumwe.contract-manifest-six/grid-preview'],
             ],
+            7 => [
+                'studio_preview_renderer' => ['kumwe.contract-manifest-seven/grid-preview'],
+            ],
         ];
 
         foreach ($expected as $generation => $inventory) {
@@ -95,7 +98,7 @@ final class ExecutableBindingRequirementsTest extends TestCase
     /** @since 0.2.0 */
     public function testCanonicalGraphExportReparsesWithoutNormalizationDrift(): void
     {
-        for ($generation = 2; $generation <= 6; $generation++) {
+        for ($generation = 2; $generation <= 7; $generation++) {
             $manifest = $this->manifest($generation);
             $graph = $manifest->contributions()->declarations();
             $reparsed = ManifestContributions::fromManifest(self::encoder(), 

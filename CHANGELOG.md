@@ -9,6 +9,14 @@
 Notable changes to `kumwe/extension-sdk` are recorded here in
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 0.4.0 — 2026-12-12
+
+- Add manifest schema 7 and contribution SPI 5 for extension-owned Studio authoring targets.
+  Producer validates the signed canonical declaration. The SDK binds it to its package identity
+  and version, leaving launch eligibility and authorization to the host.
+- Retain schemas 1–6 and the six existing composition document kinds. Include a schema 7 product
+  editor fixture with a grid and matching two-column pattern, and pin new projects to SDK 0.4.0.
+
 ## 0.3.7 — 2026-12-12
 
 - Select Producer 0.7.0 so hosts and extensions share Studio 0.1.0-beta.11 authoring targets
