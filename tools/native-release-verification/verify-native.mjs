@@ -82,6 +82,31 @@ export function validateAttestation(record) {
   return record;
 }
 
+// Scheduled syncs on the same commit can push the original quality run past page one.
+// Reject an incomplete or changing inventory before selecting a run as evidence.
+export async function workflowInventory(api, commit, read = request) {
+  const runs = [];
+  const ids = new Set();
+  let total;
+  for (let page = 1; ; page++) {
+    const response = await read(`${api}/actions/runs?head_sha=${commit}&per_page=100&page=${page}`);
+    const count = response?.total_count;
+    const entries = response?.workflow_runs;
+    requireFact(Number.isSafeInteger(count) && count >= 0 && (total === undefined || count === total),
+      'Invalid or changing workflow count.');
+    total = count;
+    requireFact(Array.isArray(entries) && entries.length === Math.min(100, total - runs.length),
+      'Incomplete workflow inventory page.');
+    for (const run of entries) {
+      requireFact(Number.isSafeInteger(run?.id) && run.id > 0 && !ids.has(run.id) && run.head_sha === commit,
+        'Invalid, duplicate or unrelated workflow run.');
+      ids.add(run.id);
+      runs.push(run);
+    }
+    if (runs.length === total) return runs;
+  }
+}
+
 export function qualityRun(run, jobs, input, branch) {
   requireFact(run.head_sha === input.source_commit && run.head_branch === branch && ['push', 'workflow_dispatch'].includes(run.event)
     && run.path === '.github/workflows/ci.yml' && run.status === 'completed'
@@ -276,11 +301,10 @@ async function verifyBindingSyncAuthority(input, lock, branch, checkout, archive
   requireFact(engineReceipt, 'Binding sync requires the independently verified exact Engine receipt.');
   const paths = readCommand(['git', 'diff', '--name-only', '-z', parent, input.source_commit], checkout).split('\0').filter(Boolean);
   bindingSyncPaths(paths);
-  const inventory = await request(`${api}/actions/runs?head_sha=${parent}&per_page=100`);
-  requireFact(inventory.total_count === inventory.workflow_runs.length, 'Incomplete binding parent workflow inventory.');
+  const inventory = await workflowInventory(api, parent);
   let observed;
   const rejected = [];
-  for (const candidate of inventory.workflow_runs.filter(run => run.path === '.github/workflows/engine-sync.yml')) {
+  for (const candidate of inventory.filter(run => run.path === '.github/workflows/engine-sync.yml')) {
     try {
       const run = await request(`${api}/actions/runs/${candidate.id}`);
       const jobs = await request(`${api}/actions/runs/${candidate.id}/jobs?per_page=100`);
@@ -338,9 +362,7 @@ export async function verifyNative(raw, destination) {
   requireFact(tag.object?.type === 'commit' && tag.object.sha === input.source_commit, 'Observed native tag source differs.');
   const release = await get(`/releases/tags/${input.tag}`);
   const assets = releaseAssets(release, input);
-  const runResponse = await get(`/actions/runs?head_sha=${input.source_commit}&per_page=100`);
-  requireFact(runResponse.total_count <= runResponse.workflow_runs.length, 'Incomplete source workflow inventory.');
-  const runs = runResponse.workflow_runs;
+  const runs = await workflowInventory(api, input.source_commit);
   let quality, jobs, qualityCheckouts;
   const rejectedQuality = [];
   for (const candidate of runs.filter(run => run.path === '.github/workflows/ci.yml'

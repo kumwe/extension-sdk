@@ -4,7 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import YAML from '../release-verification/node_modules/yaml/dist/index.js';
-import { coordinate, safePath, handoff, validateAttestation, validateUpstreamReceipt,
+import { coordinate, safePath, handoff, validateAttestation, validateUpstreamReceipt, workflowInventory,
   qualityRun, qualityCheckout, releaseAssets, finalize, receiptReference, selectReceipt, identicalInventory } from './verify-native.mjs';
 import './test-binding-sync-authority.mjs';
 
@@ -61,6 +61,24 @@ const names = ['native (ubuntu-24.04, gcc, g++)', 'native (ubuntu-24.04, clang, 
 const run = { head_sha: input.source_commit, head_branch: 'main', event: 'push', path: '.github/workflows/ci.yml',
   status: 'completed', conclusion: 'success', repository: { full_name: input.name },
   head_repository: { full_name: input.name } };
+const api = 'https://api.github.com/repos/kumwe/engine';
+const syncs = Array.from({length: 100}, (_, i) => ({id: 101 - i, head_sha: run.head_sha, event: 'schedule'}));
+const original = { ...run, id: 1 };
+const history = async (last, count = 101) => {
+  let page = 0;
+  return workflowInventory(api, run.head_sha, async url => {
+    assert.equal(url, `${api}/actions/runs?head_sha=${run.head_sha}&per_page=100&page=${++page}`);
+    assert.ok(page <= 2);
+    return page === 1 ? {total_count: 101, workflow_runs: syncs} : {total_count: count, workflow_runs: last};
+  });
+};
+assert.deepEqual(await history([original]), [...syncs, original]);
+await assert.rejects(history([]), /Incomplete workflow inventory/);
+await assert.rejects(history([original], 102), /changing workflow count/);
+await assert.rejects(history([syncs[0]]), /duplicate or unrelated workflow/);
+await assert.rejects(history([{...original, head_sha: '2'.repeat(40)}]), /duplicate or unrelated workflow/);
+assert.deepEqual(await workflowInventory(api, run.head_sha, async () => ({total_count: 0, workflow_runs: []})), []);
+checks += 6;
 const jobs = names.map(name => ({ name, status: 'completed', conclusion: 'success' }));
 pass(() => qualityRun(run, jobs, input, 'main'));
 for (const changes of [{ head_sha: '3'.repeat(40) }, { head_branch: 'feature' }, { event: 'pull_request' },
