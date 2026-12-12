@@ -187,8 +187,14 @@ export async function downloadNativeEvidence(reference, file, request = fetch, t
     const api = `https://api.github.com/repos/kumwe/extension-sdk/actions/artifacts/${artifact.id}`;
     const headers = { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` };
     const metadataResponse = await request(api, { ...options, headers });
+    const recovery = `Native artifact ${artifact.id} from run ${artifact.run_id} requires original ZIP SHA-256 ${reference.zip_sha256}. `
+      + 'Check Actions read access, restore the exact ZIP to immutable evidence storage or reverify the release.';
+    if ([404, 410].includes(metadataResponse.status)) {
+      throw new Error(`Original native artifact metadata read failed: HTTP ${metadataResponse.status}. ${recovery}`);
+    }
     need(metadataResponse.ok, `Original native artifact metadata read failed: HTTP ${metadataResponse.status}`);
     const metadata = await metadataResponse.json();
+    need(metadata.expired !== true, `Original native artifact expired. ${recovery}`);
     need(metadata.id === artifact.id && metadata.name === artifact.name && metadata.expired === false
       && metadata.digest === `sha256:${reference.zip_sha256}`
       && metadata.workflow_run?.id === artifact.run_id && metadata.workflow_run.head_sha === artifact.verifier_commit

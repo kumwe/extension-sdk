@@ -49,6 +49,21 @@ try {
     await assert.rejects(downloadNativeEvidence(changed, file, retrieve, token));
     assert.equal(fs.existsSync(file), false);
   };
+  for (const [reason, response] of [
+    ['HTTP 404', new Response(null, {status: 404})],
+    ['HTTP 410', new Response(null, {status: 410})],
+    ['artifact expired', new Response(JSON.stringify({...metadata, expired: true}))],
+  ]) {
+    const file = path.join(downloadRoot, 'unavailable.zip');
+    const request = async uri => { assert.equal(uri, api); return response; };
+    await assert.rejects(downloadNativeEvidence(reference, file, request, 'synthetic-test-only'), error => {
+      assert.ok(error.message.includes(reason));
+      assert.ok(error.message.includes(`artifact 1 from run 2 requires original ZIP SHA-256 ${hash(original)}`));
+      assert.ok(!error.message.includes('synthetic-test-only'));
+      return true;
+    });
+    assert.equal(fs.existsSync(file), false);
+  }
   for (const edit of [m => { m.id = 9; }, m => { m.name = 'wrong'; }, m => { m.expired = true; },
     m => { m.digest = 'sha256:' + '0'.repeat(64); }, m => { m.workflow_run.id = 9; },
     m => { m.workflow_run.head_sha = '0'.repeat(40); }, m => { m.workflow_run.head_repository_id = 9; },

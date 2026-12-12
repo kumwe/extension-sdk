@@ -29,6 +29,10 @@ assets against the exact repository, commit, branch and `ci.yml` publisher workf
 runners are refused. The fifth file is the original signature bundle. Publisher SPDX, source metadata
 and checksums remain original signed payloads; no nonexistent provenance file is fabricated.
 
+Scheduled syncs can put the release run beyond the first 100 results. For both the
+release commit and a binding sync parent, verification reads every workflow page
+and rejects incomplete pages, changed counts, duplicate IDs and unrelated commits.
+
 Engine source must be the exact result of a merged default-branch PR. Binding source may be
 that same direct proof, or the documented deterministic Engine sync performed on the exact
 result of a merged binding PR. The latter requires a separately merged Engine PR and its
@@ -74,9 +78,12 @@ schema: `abi_major`, string `capabilities`, and `corpus_digests`.
 The first uploaded artifact preserves original publisher files, GitHub observations, upstream
 YAML bytes, signature verification outputs, source identity checks and offline build results.
 Only after all checks pass does finalization emit a full-schema-valid `RELEASE-ATTESTATION.yaml`
-linked to that evidence artifact. These retention-governed uploads are subsequently preserved
-byte for byte under archive-excluded `evidence/` paths on the existing SDK readiness PR branch. Their ZIP,
-YAML member, and native source digests keep distinct names and meanings.
+linked to that evidence artifact. Before Actions retention expires, preserve both original ZIPs
+byte for byte under archive-excluded `evidence/` paths and record their immutable Git URIs
+as described in [the fixture instructions](../release-verification/README.md#stable-native-fixtures-and-the-two-complete-graphs).
+The attestation alone cannot replay a release. Capture the complete evidence while the original
+publisher, checkout and binding sync logs are still available. The ZIP, YAML member and native
+source digests keep distinct names and meanings.
 
 Run the offline verifier regressions with:
 
