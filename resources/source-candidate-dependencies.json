@@ -106,10 +106,10 @@
   },
   {
     "package": "kumwe/producer",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "state": "Published stable PHP coordinate; source verification does not constitute independent release attestation.",
     "repository": "https://github.com/kumwe/producer.git",
-    "requested_ref": "af6cec20ff5f91aa8dca1eec75460016ea962782"
+    "requested_ref": "f22ddbf52f5566cdf792add9f02edeb793651e32"
   },
   {
     "package": "kumwe/record-model",

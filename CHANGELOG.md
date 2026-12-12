@@ -9,6 +9,12 @@
 Notable changes to `kumwe/extension-sdk` are recorded here in
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 0.3.7 — 2026-12-12
+
+- Select Producer 0.7.0 so hosts and extensions share Studio 0.1.0-beta.11 authoring targets
+  with optional core layout settings. Keep the SDK public API and other dependencies unchanged.
+- Pin newly generated component projects to SDK 0.3.7.
+
 ## 0.3.6 — 2026-09-30
 
 - Select Producer 0.6.0 so host applications can adopt the Studio canvas keyboard-accessibility
