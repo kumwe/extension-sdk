@@ -79,7 +79,7 @@
       },
       {
         "path": "resources/PIN.json",
-        "sha256": "88364d850925c5ae649de6a1152038717b94a76e0518e7479b0704f736c5defc"
+        "sha256": "b423a87aff1e8476aae6d0f08967aa9c70a60a14542702301b6050a0c81bff8e"
       }
     ],
     "intentionally_excluded": [

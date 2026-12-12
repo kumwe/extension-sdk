@@ -13,7 +13,8 @@ Notable changes to `kumwe/extension-sdk` are recorded here in
 
 - Generate component projects with SDK 0.4.2 and Computation 0.3.4 in development. The SDK CLI
   and generated tests now use Engine 1.0.4. The production PHP API stays portable.
-- Update the release verifier to fast-uri 3.1.9.
+- Select Producer 0.9.0 to share Studio 0.1.0-beta.14 with the App. Manifest schema 7,
+  contribution SPI 5 and the public SDK contracts remain unchanged.
 
 ## 0.4.1 — 2026-12-12
 
