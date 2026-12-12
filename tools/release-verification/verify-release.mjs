@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import YAML from 'yaml';
 import Ajv from 'ajv/dist/2020.js';
+import { workflowInventory } from '../native-release-verification/verify-native.mjs';
 import { nativeFixtureScope } from './native-fixture-scope.mjs';
 import { releaseRecordArtifact, releaseRecordPath, legacyRecordPath, verifyRecordDigest } from './release-record.mjs';
 
@@ -171,7 +172,7 @@ export async function verifyRelease(raw, output, nativeFixture = null) {
   requireFact(tag.object.type === 'commit' && tag.object.sha === input.source_commit, 'Tag does not identify the supplied source commit.');
   const release = await get(`/releases/tags/${input.tag}`);
   requireFact(!release.draft && !release.prerelease && release.tag_name === input.tag && release.published_at, 'Release is not published stable.');
-  const allRuns = (await get(`/actions/runs?head_sha=${input.source_commit}&per_page=100`)).workflow_runs;
+  const allRuns = await workflowInventory(api, input.source_commit, request);
   const releaseRuns = allRuns.filter(r => r.head_sha === input.source_commit && r.path === '.github/workflows/release-on-record.yml'
     && r.status === 'completed' && r.conclusion === 'success' && ['push', 'workflow_dispatch'].includes(r.event));
   requireFact(releaseRuns.length > 0, 'No successful release-on-record workflow for the actual released source.');

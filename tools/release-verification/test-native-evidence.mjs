@@ -5,7 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import YAML from 'yaml';
 import { gzipSync, gunzipSync } from 'node:zlib';
-import { durableUri, nativeSelection, validateNativeEnvelope, evidenceReference, downloadNativeEvidence } from './materialize-native-evidence.mjs';
+import { durableUri, nativeSelection, validateNativeEnvelope, evidenceReference, downloadNativeEvidence, downloadNativePair } from './materialize-native-evidence.mjs';
 import { nativeFixtureScope, nativeSelectionBinding, packageSetNativeBinding } from './native-fixture-scope.mjs';
 
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -110,6 +110,46 @@ const owner = name => ({ name, version: '1.0.0', source_commit: commit, archive_
   evidence: { zip_uri: prefix + 'evidence.zip', zip_sha256: 'e'.repeat(64), verification_member: 'verification.json' } });
 const selection = { schema: 'kumwe-verified-native-selection/v1', engine: owner('kumwe/engine'), extension: owner('kumwe/kumwe-engine') };
 nativeSelection(selection);
+const pairRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'native-pair-download-'));
+try {
+  const missing = structuredClone(selection);
+  for (const [index, entry] of [missing.engine, missing.extension].entries()) {
+    delete entry.evidence.zip_uri;
+    entry.evidence.actions_artifact = { repository: 'kumwe/extension-sdk', id: index + 1,
+      run_id: index + 3, verifier_commit: commit, name: `native-release-evidence-${entry.name.slice(6)}-1.0.0` };
+  }
+  const calls = [];
+  const request = async uri => {
+    calls.push(uri);
+    return new Response(null, { status: calls.length === 1 ? 404 : 410 });
+  };
+  const destination = path.join(pairRoot, 'unavailable');
+  await assert.rejects(downloadNativePair(missing, destination, request, 'synthetic-test-only'), error => {
+    assert.match(error.message, /kumwe\/engine: .*HTTP 404.*artifact 1 from run 3/);
+    assert.match(error.message, /kumwe\/kumwe-engine: .*HTTP 410.*artifact 2 from run 4/);
+    assert.ok(!error.message.includes('synthetic-test-only'));
+    return true;
+  });
+  assert.deepEqual(calls, [1, 2].map(id => `https://api.github.com/repos/kumwe/extension-sdk/actions/artifacts/${id}`));
+  assert.equal(fs.existsSync(path.join(destination, 'qualification-fixture.json')), false);
+
+  const preserved = structuredClone(selection);
+  for (const entry of [preserved.engine, preserved.extension]) {
+    for (const category of ['attestation', 'evidence']) {
+      const reference = entry[category];
+      reference.zip_uri = prefix + entry.name.slice(6) + '/' + category + '.zip';
+      reference.zip_sha256 = hash(reference.zip_uri);
+    }
+  }
+  const success = path.join(pairRoot, 'preserved');
+  await downloadNativePair(preserved, success, async uri => new Response(uri));
+  for (const kind of ['engine', 'extension']) {
+    for (const category of ['attestation', 'evidence']) {
+      assert.equal(fs.readFileSync(path.join(success, kind, category + '.zip'), 'utf8'), preserved[kind][category].zip_uri);
+    }
+  }
+  await assert.rejects(downloadNativePair(preserved, success, request), /must be fresh/);
+} finally { fs.rmSync(pairRoot, { recursive: true, force: true }); }
 const native = { extension_version: selection.extension.version, compatibility_tuple: {} };
 for (const kind of ['engine', 'extension']) {
   const selected = selection[kind];

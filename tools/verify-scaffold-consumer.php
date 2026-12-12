@@ -65,6 +65,11 @@ $encoder = new Kumwe\Computation\NativeCanonicalEncoder(new Kumwe\Engine\Runtime
 GENERATE;
     file_put_contents($consumer . '/generate.php', $generate . "\n");
     runConsumerCommand(['php', $consumer . '/generate.php', $source]);
+    // Exercise the installed Composer proxy and its own file-based native composition root.
+    $cli = $consumer . '/vendor/bin/kumwe-extension';
+    $archive = $workspace . '/component.zip';
+    runConsumerCommand(['php', $cli, 'build', $source, '--output=' . $archive]);
+    runConsumerCommand(['php', $cli, 'inspect', $archive]);
     $manifest = json_decode((string) file_get_contents($source . '/composer.json'), true, 64, JSON_THROW_ON_ERROR);
     if (($manifest['require']['kumwe/extension-sdk'] ?? null) !== $archiveMetadata['version']
         || ($manifest['require-dev']['kumwe/computation'] ?? null) !== $computation

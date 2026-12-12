@@ -1,5 +1,15 @@
 # Complete released package graph qualification
 
+## Current coverage
+
+The [published release verifier](../tools/release-verification/README.md#selection-and-current-coverage)
+currently selects zero of 31 portable packages. Its historical Computation 0.3.3 replay
+also lacks both original native 1.0.3 evidence ZIPs. Neither complete consumer has
+qualified the App RC1 dependency set. The SDK's own package, archive and generated
+component checks remain [separate from independent release verification](package-release-standard.md).
+
+## Consumer input
+
 `php tools/verify-package-set-consumer.php INPUT_JSON OUTPUT_JSON` accepts the archive set produced
 by the independent published release verifier. It requires all 28 capability owners plus
 `kumwe/conversion`, `kumwe/producer` and `kumwe/extension-sdk`. Every Kumwe runtime dependency must

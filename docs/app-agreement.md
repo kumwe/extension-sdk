@@ -18,9 +18,12 @@ this states what a consumer may rely on and what it owes.
    divergence of the contract — a need the pinned contract cannot express is raised as an issue
    in this repository and lands as an SDK release, never as an App-side patch, paraphrase, or
    widened generation.
-4. The digests are shared: the generation `surface_digest` values this package verifies are the
-   same values the App's `extension:contract` gate verifies. A byte of drift between the two is a
-   release-blocking defect on whichever side moved.
+4. The [SDK contract check](../tools/verify-contract.php) recomputes `surface_digest` for all seven
+   manifest and five SPI generations. It also checks each fixture manifest against its record.
+   [App RC1's `extension:contract` command](https://github.com/kumwe/app/blob/94c80023cf4f4309ed41e3b8def4517a41b10969/tools/verify-extension-contract.php)
+   checks the installed resource inventory and file SHA-256 values against the SDK's
+   [resource pin](../resources/PIN.json). It relies on the SDK for generation digest calculation.
+   Either check failing blocks acceptance of the pin.
 
 ## The canonical-name contract
 
@@ -36,34 +39,29 @@ this states what a consumer may rely on and what it owes.
    closure members that block it.
 3. The classification's recorded FQCNs are re-recorded at canonical names **once**, in the
    adoption change, as a deliberate generation action — legitimate because no third-party
-   extension was ever published against the historical names. The six signed compatibility
-   fixture generations remain frozen signed bytes; replayed, they are the compatibility proof,
-   with the App's full suite green and its assertions unchanged.
+   extension was ever published against the historical names. The seven manifest generations retain
+   their [canonical fixtures](../resources/contract/generations.json). The host must test lifecycle
+   behavior separately. App RC1 exercises [activation for generations 1–5](https://github.com/kumwe/app/blob/94c80023cf4f4309ed41e3b8def4517a41b10969/tests/Integration/Extension/ManifestGenerationLifecycleIntegrationTest.php)
+   and [the generated component lifecycle](https://github.com/kumwe/app/blob/94c80023cf4f4309ed41e3b8def4517a41b10969/tests/Integration/Extension/GeneratedExtensionLifecycleIntegrationTest.php)
+   in distinct tests.
 4. New public types are born canonical: they appear under `Kumwe\Extension\...` only. There is
    no second namespace for any public type, existing or new.
 
 ## The shared-inspector invariant
 
-The invariant, stated as the testable obligation it is:
+Compare findings for the same archive bytes, SDK version, limits and
+[inspection scope](../src/Package/PackageEvidenceScope.php). The SDK's
+[`evidence` command](../bin/kumwe-extension) requests `Authoring` scope. The
+[App admission policy](https://github.com/kumwe/app/blob/94c80023cf4f4309ed41e3b8def4517a41b10969/src/Extension/Application/Package/PackageAdmissionPolicy.php)
+requests `Authoring` in scan mode and `Package` when the authoring scan is off.
+Both scopes collect package evidence. Authoring also checks source conventions,
+text encoding and the README.
 
-> For any package bytes, the findings produced by the SDK's author-facing inspection entry point
-> and the findings the App's admission path acts on are **identical** — same findings, same
-> stable reasons, same order.
-
-What makes it hold, and how it is proven:
-
-1. **One implementation.** The App's admission constructs the SDK's findings implementation; the
-   App carries no second implementation, no fork, and no "kept in sync" copy. The SDK carries no
-   App-specific variant. Structural, not procedural.
-2. **Findings are not edited.** The App's policy layer interprets findings — it decides what an
-   admission finding means for this site, this trust store, this operator — but it never
-   suppresses, rewrites, or reorders them before deciding. A finding an author's CI reported is a
-   finding admission saw.
-3. **The equality test.** The App's suite carries a test that replays every signed generation
-   fixture and the hostile-archive corpus through both entry points — the SDK inspector as an
-   author runs it, and the admission path as the App runs it — and asserts identical findings.
-   That test is part of the host's standing admission gate; removing or weakening it is a
-   security defect.
+The [App installer](https://github.com/kumwe/app/blob/94c80023cf4f4309ed41e3b8def4517a41b10969/src/Extension/Infrastructure/DoctrineExtensionManager.php)
+passes the inspected snapshot to the SDK's `PackageEvidenceInspector` with the policy's
+chosen scope. For matching inputs, consumers must preserve the findings, stable reasons
+and order. The host then applies its own policy. An authoring report alone cannot
+predict whether a host will admit an extension.
 
 ## What the consumer keeps
 

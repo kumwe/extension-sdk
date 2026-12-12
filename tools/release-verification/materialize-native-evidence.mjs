@@ -225,19 +225,38 @@ function command(args) {
   need(!result.error && result.status === 0, `Native evidence preparation failed: ${args.join(' ')}`);
 }
 
-export async function materializeNativeEvidence(raw, destination) {
+// Retrieve both original envelopes before extracting any member or invoking a build.
+// A missing Engine ZIP must not obscure a second missing binding ZIP in the same run.
+export async function downloadNativePair(raw, destination, request = fetch, token = process.env.GH_TOKEN) {
   const selection = nativeSelection(raw);
   const output = path.resolve(destination);
   need(!fs.existsSync(output), 'Native evidence output must be fresh.');
   fs.mkdirSync(output, { recursive: true, mode: 0o700 });
-  const owners = {};
+  const failures = [];
   for (const kind of ['engine', 'extension']) {
     const entry = selection[kind];
     const directory = path.join(output, kind);
     fs.mkdirSync(directory);
+    try {
+      await downloadNativeEvidence(entry.evidence, path.join(directory, 'evidence.zip'), request, token);
+      await downloadNativeEvidence(entry.attestation, path.join(directory, 'attestation.zip'), request, token);
+    } catch (error) {
+      failures.push(`${entry.name}: ${error.message}`);
+    }
+  }
+  need(failures.length === 0, `Native evidence retrieval failed:\n${failures.join('\n')}`);
+  return selection;
+}
+
+export async function materializeNativeEvidence(raw, destination) {
+  const output = path.resolve(destination);
+  const selection = await downloadNativePair(raw, output);
+  const owners = {};
+  for (const kind of ['engine', 'extension']) {
+    const entry = selection[kind];
+    const directory = path.join(output, kind);
     for (const category of ['attestation', 'evidence']) {
       const zip = path.join(directory, `${category}.zip`);
-      await downloadNativeEvidence(entry[category], zip);
       command(['php', path.join(here, 'extract-archive.php'), zip, path.join(directory, category)]);
     }
     const member = path.join(directory, 'attestation', 'RELEASE-ATTESTATION.yaml');

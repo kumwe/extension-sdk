@@ -14,11 +14,29 @@ explicit `canonicalEncoder()` implementation. Producer retains its own Studio ca
 
 The production PHP API and generated production extensions require only the encoder contract.
 The CLI and generated development tests use `kumwe/computation` 0.3.4 with the native
-`kumwe_engine` 1.0.4 extension and an independently supplied compatibility tuple. Set
-`KUMWE_NATIVE_EXPECTED_TUPLE` to JSON containing `capabilities`, `extension_version`,
-`embedded_engine_commit`, `embedded_source_sha256` and `binding_build_digest`. The build digest
-binds PHP, Zend API, platform, compiler/flags, sanitizer mode and ABI metadata. Missing or
-incompatible capabilities fail closed; expected values must not be copied from an unverified runtime.
+`kumwe_engine` 1.0.4 extension. Set `KUMWE_NATIVE_EXPECTED_TUPLE` to the **path of a readable
+JSON file**. The CLI reads that file on every invocation. It expects `capabilities`,
+`extension_version`, `embedded_engine_commit`, `embedded_source_sha256` and
+`binding_build_digest`. The build digest binds PHP, Zend API, platform, compiler flags,
+sanitizer mode and ABI metadata.
+
+Use the compatibility file derived from the verified binding source and build metadata.
+[Source CI](../.github/workflows/ci.yml) runs `php tools/expected-tuple.php` in the pinned
+binding checkout before loading the extension. Never derive expected values by querying
+the runtime under test.
+
+From a Composer project with SDK 0.4.2, Computation 0.3.4 and the extension loaded, place the
+verified file at `candidate-compatibility.json` and the generated source in `generated-component/`.
+Use a fresh output path outside the source tree.
+
+```sh
+export KUMWE_NATIVE_EXPECTED_TUPLE="$(pwd -P)/candidate-compatibility.json"
+php vendor/bin/kumwe-extension build "$(pwd -P)/generated-component" --output="$(pwd -P)/component.zip"
+php vendor/bin/kumwe-extension inspect "$(pwd -P)/component.zip"
+```
+
+The [scaffold consumer](../tools/verify-scaffold-consumer.php) runs these commands using
+the installed SDK archive and the compatibility file supplied by CI.
 
 ## Consumer verification
 
