@@ -6,14 +6,14 @@
   "require": {
     "php": "^8.5",
     "doctrine/dbal": "^4.3",
-    "kumwe/extension-sdk": "0.4.1",
+    "kumwe/extension-sdk": "0.4.2",
     "laminas/laminas-diactoros": "^3.6",
     "psr/http-message": "^2.0",
     "psr/http-server-handler": "^1.0"
   },
   "require-dev": {
     "phpunit/phpunit": "^11.5",
-    "kumwe/computation": "0.2.1"
+    "kumwe/computation": "0.3.4"
   },
   "autoload": {
     "psr-4": {

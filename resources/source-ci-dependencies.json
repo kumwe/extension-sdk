@@ -32,8 +32,8 @@
     "version": "0.1.1"
   },
   "kumwe/computation": {
-    "ref": "6ac52321c2a5089f52d44e20cfa6374064960e8a",
-    "version": "0.2.1"
+    "ref": "e483e06f6dbeacd72c17d1601c0ec2b2fc0ff98f",
+    "version": "0.3.4"
   },
   "kumwe/contribution": {
     "ref": "2fc75742aa5a7d78418d2f586fa3043271e70082",
