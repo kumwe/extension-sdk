@@ -5,7 +5,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import YAML from 'yaml';
 import { gzipSync, gunzipSync } from 'node:zlib';
-import { durableUri, nativeSelection, validateNativeEnvelope, evidenceReference, downloadNativeEvidence, downloadNativePair } from './materialize-native-evidence.mjs';
+import { durableUri, nativeSelection, validateNativeReceipt, validateNativeEnvelope, evidenceReference,
+  downloadNativeEvidence, downloadNativePair } from './materialize-native-evidence.mjs';
 import { nativeFixtureScope, nativeSelectionBinding, packageSetNativeBinding } from './native-fixture-scope.mjs';
 
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -49,17 +50,23 @@ try {
     await assert.rejects(downloadNativeEvidence(changed, file, retrieve, token));
     assert.equal(fs.existsSync(file), false);
   };
-  for (const [reason, response] of [
-    ['HTTP 404', new Response(null, {status: 404})],
-    ['HTTP 410', new Response(null, {status: 410})],
-    ['artifact expired', new Response(JSON.stringify({...metadata, expired: true}))],
+  for (const [endpoint, reason, response] of [
+    [api, 'HTTP 404', new Response(null, {status: 404})],
+    [api, 'HTTP 410', new Response(null, {status: 410})],
+    [api, 'artifact expired', new Response(JSON.stringify({...metadata, expired: true}))],
+    [`${api}/zip`, 'HTTP 404', new Response(null, {status: 404})],
+    [`${api}/zip`, 'HTTP 410', new Response(null, {status: 410})],
+    [storage, 'HTTP 403', new Response(null, {status: 403})],
+    [storage, 'HTTP 404', new Response(null, {status: 404})],
+    [storage, 'HTTP 410', new Response(null, {status: 410})],
   ]) {
     const file = path.join(downloadRoot, 'unavailable.zip');
-    const request = async uri => { assert.equal(uri, api); return response; };
+    const request = async (uri, options) => uri === endpoint ? response : client()(uri, options);
     await assert.rejects(downloadNativeEvidence(reference, file, request, 'synthetic-test-only'), error => {
       assert.ok(error.message.includes(reason));
       assert.ok(error.message.includes(`artifact 1 from run 2 requires original ZIP SHA-256 ${hash(original)}`));
       assert.ok(!error.message.includes('synthetic-test-only'));
+      assert.ok(!error.message.includes('sig=synthetic'));
       return true;
     });
     assert.equal(fs.existsSync(file), false);
@@ -115,6 +122,7 @@ try {
   const missing = structuredClone(selection);
   for (const [index, entry] of [missing.engine, missing.extension].entries()) {
     delete entry.evidence.zip_uri;
+    entry.attestation.zip_uri = prefix + entry.name.slice(6) + '/attestation.zip';
     entry.evidence.actions_artifact = { repository: 'kumwe/extension-sdk', id: index + 1,
       run_id: index + 3, verifier_commit: commit, name: `native-release-evidence-${entry.name.slice(6)}-1.0.0` };
   }
@@ -125,12 +133,17 @@ try {
   };
   const destination = path.join(pairRoot, 'unavailable');
   await assert.rejects(downloadNativePair(missing, destination, request, 'synthetic-test-only'), error => {
-    assert.match(error.message, /kumwe\/engine: .*HTTP 404.*artifact 1 from run 3/);
-    assert.match(error.message, /kumwe\/kumwe-engine: .*HTTP 410.*artifact 2 from run 4/);
+    assert.match(error.message, /kumwe\/engine: evidence\.zip: .*HTTP 404.*artifact 1 from run 3/);
+    assert.match(error.message, /kumwe\/engine: attestation\.zip: .*HTTP 410/);
+    assert.match(error.message, /kumwe\/kumwe-engine: evidence\.zip: .*HTTP 410.*artifact 2 from run 4/);
+    assert.match(error.message, /kumwe\/kumwe-engine: attestation\.zip: .*HTTP 410/);
     assert.ok(!error.message.includes('synthetic-test-only'));
     return true;
   });
-  assert.deepEqual(calls, [1, 2].map(id => `https://api.github.com/repos/kumwe/extension-sdk/actions/artifacts/${id}`));
+  assert.deepEqual(calls, [missing.engine, missing.extension].flatMap(entry => [
+    `https://api.github.com/repos/kumwe/extension-sdk/actions/artifacts/${entry.evidence.actions_artifact.id}`,
+    entry.attestation.zip_uri,
+  ]));
   assert.equal(fs.existsSync(path.join(destination, 'qualification-fixture.json')), false);
 
   const preserved = structuredClone(selection);
@@ -247,6 +260,10 @@ try {
   for (const packageName of ['kumwe/engine', 'kumwe/kumwe-engine']) {
     const directory = path.join(temporary, packageName.split('/')[1]);
     const { entry, record, receipt, receiptBytes, writeRecord, writeFile, engineArchive } = syntheticEnvelope(directory, packageName);
+    assert.deepEqual(validateNativeReceipt(entry, receiptBytes), receipt);
+    assert.throws(() => validateNativeReceipt(entry, Buffer.from('changed')), /member digest/);
+    assert.throws(() => validateNativeReceipt({ ...entry, source_commit: '0'.repeat(40) }, receiptBytes), /selected stable source/);
+    assert.throws(() => validateNativeEnvelope(entry, directory, receiptBytes), /ENOENT/);
     writeRecord(record); validateNativeEnvelope(entry, directory, receiptBytes);
     const fromActions = structuredClone(entry);
     fromActions.evidence = { zip_sha256: entry.evidence.zip_sha256, verification_member: 'verification.json',
@@ -255,6 +272,7 @@ try {
     validateNativeEnvelope(fromActions, directory, receiptBytes);
     for (const edit of [a => { a.run_id = 2; }, a => { a.verifier_commit = '0'.repeat(40); }]) {
       const changed = structuredClone(fromActions); edit(changed.evidence.actions_artifact);
+      assert.throws(() => validateNativeReceipt(changed, receiptBytes), /original Actions artifact run/);
       assert.throws(() => validateNativeEnvelope(changed, directory, receiptBytes), /original Actions artifact run/);
     }
     const rawSourceHash = hash(gunzipSync(engineArchive));

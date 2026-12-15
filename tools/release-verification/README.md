@@ -57,6 +57,24 @@ The selected release record remains authoritative; mutable chat claims cannot su
 missing evidence. Local passing checks remain local evidence and cannot finalize a
 hosted attestation.
 
+## Verifier checks and historical replay
+
+[Published release verifier](../../.github/workflows/verify-published-releases.yml)
+runs the parser, evidence, selection and consumer regressions on every matching PR and
+default-branch push. It also checks whether the selected historical release can be replayed.
+Use **Actions → Published release verifier → Run workflow** to require a full replay.
+Manual runs, changes to the selection or native evidence, a nonempty portable selection
+and preserved evidence ZIP references always require the original verification jobs.
+
+For routine changes with only the unchanged historical selection, the planner checks
+both preserved attestation ZIPs, their sole YAML members, source identities and references
+to the original Actions runs and artifacts. Both runs must match the recorded verifier
+commits and have succeeded. Only when both are past the 90-day retention window and
+GitHub returns two empty artifact inventories does CI report **historical replay unavailable**.
+The job summary lists the missing ZIPs. A failed API request or receipt mismatch fails CI.
+Any retained artifacts require a full replay. An unavailable replay leaves the release
+job skipped and produces no verified fixture, release attestation or consumer qualification.
+
 ## Stable native fixtures and the two complete graphs
 
 The current [native selection](native-releases.json) identifies the historical Engine
