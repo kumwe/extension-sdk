@@ -32,6 +32,8 @@ and checksums remain original signed payloads; no nonexistent provenance file is
 Scheduled syncs can put the release run beyond the first 100 results. For both the
 release commit and a binding sync parent, verification reads every workflow page
 and rejects incomplete pages, changed counts, duplicate IDs and unrelated commits.
+At GitHub's [1,000-result search limit](https://docs.github.com/en/rest/actions/workflow-runs#list-workflow-runs-for-a-repository)
+the verifier refuses to certify a potentially truncated history.
 
 Engine source must be the exact result of a merged default-branch PR. Binding source may be
 that same direct proof, or the documented deterministic Engine sync performed on the exact

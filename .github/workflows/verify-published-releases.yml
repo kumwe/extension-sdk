@@ -1,9 +1,11 @@
-name: Independent published release verification
+name: Published release verifier
 
 on:
   pull_request:
     paths:
       - tools/release-verification/**
+      - tools/native-release-verification/**
+      - evidence/releases/native/**
       - tools/verify-package-set-consumer.php
       - tools/test-package-set-consumer.php
       - .github/workflows/verify-published-releases.yml
@@ -11,6 +13,10 @@ on:
     branches: [main, master]
     paths:
       - tools/release-verification/**
+      - tools/native-release-verification/**
+      - evidence/releases/native/**
+      - tools/verify-package-set-consumer.php
+      - tools/test-package-set-consumer.php
       - .github/workflows/verify-published-releases.yml
   workflow_dispatch:
 
@@ -20,9 +26,11 @@ permissions:
 
 jobs:
   coordinates:
+    name: Verifier regressions and evidence availability
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     outputs:
+      replay: ${{ steps.availability.outputs.replay }}
       releases: ${{ steps.matrix.outputs.releases }}
       complete: ${{ steps.matrix.outputs.complete }}
       native_version: ${{ steps.matrix.outputs.native_version }}
@@ -30,20 +38,40 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
         with:
           php-version: '8.5'
+          extensions: dom, intl, json, mbstring, sodium, xml, xmlwriter, zip
           coverage: none
+          tools: composer:v2
+      - name: Install verifier parsers from the exact lock
+        working-directory: tools/release-verification
+        run: npm ci --ignore-scripts --no-audit
+      - name: Test refusal of invalid evidence
+        run: |
+          node tools/release-verification/test-verifier.mjs
+          node tools/release-verification/test-plan-replay.mjs
+          node tools/release-verification/test-native-evidence.mjs
+          php tools/release-verification/test-example-command.php
+          php tools/test-package-set-consumer.php
       - name: Check partial, duplicate and complete selections
         run: php tools/release-verification/test-plan-package-set.php
       - id: matrix
         name: Plan the historical replay and check graph coverage
         run: php tools/release-verification/plan-package-set.php
+      - id: availability
+        name: Check retained receipts and plan strict replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPLAY_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node tools/release-verification/plan-replay.mjs
+
   release:
     name: Verify ${{ matrix.release.name }} ${{ matrix.release.version }}
     needs: coordinates
-    if: needs.coordinates.outputs.releases != '[]'
+    if: needs.coordinates.outputs.replay != 'unavailable' && needs.coordinates.outputs.releases != '[]'
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -65,12 +93,6 @@ jobs:
       - name: Install verifier parsers from the exact lock
         working-directory: tools/release-verification
         run: npm ci --ignore-scripts --no-audit
-      - name: Test refusal of invalid evidence
-        run: |
-          node tools/release-verification/test-verifier.mjs
-          node tools/release-verification/test-native-evidence.mjs
-          php tools/release-verification/test-example-command.php
-          php tools/test-package-set-consumer.php
       - name: Build the required fixture from independently verified stable native releases
         if: matrix.release.name == 'kumwe/extension-sdk' || (matrix.release.name == 'kumwe/computation' && matrix.release.version == needs.coordinates.outputs.native_version)
         env:

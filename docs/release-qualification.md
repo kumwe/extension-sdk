@@ -5,7 +5,10 @@
 The [published release verifier](../tools/release-verification/README.md#selection-and-current-coverage)
 currently selects zero of 31 portable packages. Its historical Computation 0.3.3 replay
 also lacks both original native 1.0.3 evidence ZIPs. Neither complete consumer has
-qualified the App RC1 dependency set. The SDK's own package, archive and generated
+qualified the App RC1 dependency set. A passing verifier regression run can report
+[historical replay unavailable](../tools/release-verification/README.md#verifier-checks-and-historical-replay).
+Only a successful full replay can produce a fresh attestation.
+The SDK's own package, archive and generated
 component checks remain [separate from independent release verification](package-release-standard.md).
 
 ## Consumer input

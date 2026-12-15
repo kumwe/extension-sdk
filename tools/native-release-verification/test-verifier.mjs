@@ -78,7 +78,14 @@ await assert.rejects(history([original], 102), /changing workflow count/);
 await assert.rejects(history([syncs[0]]), /duplicate or unrelated workflow/);
 await assert.rejects(history([{...original, head_sha: '2'.repeat(40)}]), /duplicate or unrelated workflow/);
 assert.deepEqual(await workflowInventory(api, run.head_sha, async () => ({total_count: 0, workflow_runs: []})), []);
-checks += 6;
+const pageOf = (total_count, workflow_runs) => workflowInventory(api, run.head_sha, async url => {
+  assert.ok(url.endsWith('&page=1'));
+  return {total_count, workflow_runs};
+});
+assert.deepEqual(await pageOf(100, syncs), syncs);
+await assert.rejects(pageOf(101, syncs.slice(1)), /Incomplete workflow inventory/);
+await assert.rejects(pageOf(1000, syncs), /GitHub search limit/);
+checks += 9;
 const jobs = names.map(name => ({ name, status: 'completed', conclusion: 'success' }));
 pass(() => qualityRun(run, jobs, input, 'main'));
 for (const changes of [{ head_sha: '3'.repeat(40) }, { head_branch: 'feature' }, { event: 'pull_request' },

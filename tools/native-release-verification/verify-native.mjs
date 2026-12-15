@@ -94,6 +94,8 @@ export async function workflowInventory(api, commit, read = request) {
     const entries = response?.workflow_runs;
     requireFact(Number.isSafeInteger(count) && count >= 0 && (total === undefined || count === total),
       'Invalid or changing workflow count.');
+    // GitHub caps filtered searches at 1,000, so completeness at the boundary is ambiguous.
+    requireFact(count < 1000, 'Cannot establish complete workflow history at the GitHub search limit.');
     total = count;
     requireFact(Array.isArray(entries) && entries.length === Math.min(100, total - runs.length),
       'Incomplete workflow inventory page.');

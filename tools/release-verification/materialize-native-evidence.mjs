@@ -67,7 +67,8 @@ function matchingFile(file, expected) {
     && hash(fs.readFileSync(file)) === expected, `Native evidence file digest differs: ${file}`);
 }
 
-export function validateNativeEnvelope(entry, envelope, attestationBytes) {
+// A preserved receipt identifies the source and verifier. Replaying a release still requires its full envelope.
+export function validateNativeReceipt(entry, attestationBytes) {
   need(hash(attestationBytes) === entry.attestation.member_sha256, 'Native attestation member digest differs.');
   const receipt = YAML.parse(attestationBytes.toString('utf8'), { uniqueKeys: true, maxAliasCount: 20 });
   need(validateAttestation(receipt), `Native receipt schema failed: ${JSON.stringify(validateAttestation.errors)}`);
@@ -77,6 +78,18 @@ export function validateNativeEnvelope(entry, envelope, attestationBytes) {
     && receipt.version === entry.version && receipt.tag === `v${entry.version}`
     && receipt.merge_commit === entry.source_commit && receipt.source_archive.sha256 === entry.archive_sha256,
   'Native receipt does not qualify the selected stable source.');
+  const artifact = entry.evidence.actions_artifact;
+  if (artifact) {
+    const run = `https://github.com/kumwe/extension-sdk/actions/runs/${artifact.run_id}`;
+    need(receipt.verified_by === `Independent verifier ${run}; source ${artifact.verifier_commit}`,
+      'Native receipt differs from its original Actions artifact run.');
+  }
+  return receipt;
+}
+
+export function validateNativeEnvelope(entry, envelope, attestationBytes) {
+  const receipt = validateNativeReceipt(entry, attestationBytes);
+  const kind = receipt.artifact_kind;
   const record = json(path.join(envelope, 'verification.json'));
   need(record.schema === 'kumwe-independent-native-release-verification/v1' && record.status === 'passed'
     && record.input?.name === entry.name && record.input.version === entry.version
@@ -87,12 +100,6 @@ export function validateNativeEnvelope(entry, envelope, attestationBytes) {
   'Native envelope is not a passing hosted verification of the selected source.');
   need(receipt.verified_by === `Independent verifier ${record.verifier.run_url}; source ${record.verifier.source_commit}`,
     'Native receipt and envelope identify different independent verifier runs.');
-  if (entry.evidence.actions_artifact) {
-    const artifact = entry.evidence.actions_artifact;
-    need(record.verifier.run_url === `https://github.com/kumwe/extension-sdk/actions/runs/${artifact.run_id}`
-      && record.verifier.source_commit === artifact.verifier_commit,
-    'Native evidence envelope differs from its original Actions artifact run.');
-  }
   const signature = record.signature_verification;
   need(signature?.status === 'passed' && signature.repository === entry.name
     && signature.source_commit === entry.source_commit && /^refs\/heads\/[A-Za-z0-9._/-]+$/.test(signature.source_ref || '')
@@ -189,10 +196,7 @@ export async function downloadNativeEvidence(reference, file, request = fetch, t
     const metadataResponse = await request(api, { ...options, headers });
     const recovery = `Native artifact ${artifact.id} from run ${artifact.run_id} requires original ZIP SHA-256 ${reference.zip_sha256}. `
       + 'Check Actions read access, restore the exact ZIP to immutable evidence storage or reverify the release.';
-    if ([404, 410].includes(metadataResponse.status)) {
-      throw new Error(`Original native artifact metadata read failed: HTTP ${metadataResponse.status}. ${recovery}`);
-    }
-    need(metadataResponse.ok, `Original native artifact metadata read failed: HTTP ${metadataResponse.status}`);
+    need(metadataResponse.ok, `Original native artifact metadata read failed: HTTP ${metadataResponse.status}. ${recovery}`);
     const metadata = await metadataResponse.json();
     need(metadata.expired !== true, `Original native artifact expired. ${recovery}`);
     need(metadata.id === artifact.id && metadata.name === artifact.name && metadata.expired === false
@@ -205,15 +209,18 @@ export async function downloadNativeEvidence(reference, file, request = fetch, t
     'Original native Actions artifact identity, run, expiry or digest differs.');
     expectedSize = metadata.size_in_bytes;
     const redirect = await request(`${api}/zip`, { ...options, headers, redirect: 'manual' });
-    need(redirect.status === 302, 'Original native artifact download must use the GitHub storage redirect.');
+    need(redirect.status === 302, `Expected a GitHub storage redirect for the original native artifact ZIP, got HTTP ${redirect.status}. ${recovery}`);
     const target = new URL(redirect.headers.get('location') || '');
     need(target.protocol === 'https:' && /^[a-z0-9-]+\.blob\.core\.windows\.net$/.test(target.hostname)
       && target.pathname.startsWith('/actions-results/') && !target.username && !target.password && !target.hash,
     'Original native artifact redirected outside GitHub Actions storage.');
     // The repository token is sent only to api.github.com, never to the storage redirect.
     response = await request(target.href, options);
-  } else response = await request(reference.zip_uri, options);
-  need(response.ok, `Native evidence download failed: HTTP ${response.status}`);
+    need(response.ok, `Original native artifact storage download failed: HTTP ${response.status}. ${recovery}`);
+  } else {
+    response = await request(reference.zip_uri, options);
+    need(response.ok, `Native evidence download failed: HTTP ${response.status}. Expected ZIP SHA-256 ${reference.zip_sha256}.`);
+  }
   const bytes = Buffer.from(await response.arrayBuffer());
   need(expectedSize === undefined || bytes.length === expectedSize, 'Original native artifact ZIP size differs.');
   need(bytes.length <= 150000000 && hash(bytes) === reference.zip_sha256, 'Original native evidence ZIP digest differs.');
@@ -237,11 +244,12 @@ export async function downloadNativePair(raw, destination, request = fetch, toke
     const entry = selection[kind];
     const directory = path.join(output, kind);
     fs.mkdirSync(directory);
-    try {
-      await downloadNativeEvidence(entry.evidence, path.join(directory, 'evidence.zip'), request, token);
-      await downloadNativeEvidence(entry.attestation, path.join(directory, 'attestation.zip'), request, token);
-    } catch (error) {
-      failures.push(`${entry.name}: ${error.message}`);
+    for (const category of ['evidence', 'attestation']) {
+      try {
+        await downloadNativeEvidence(entry[category], path.join(directory, `${category}.zip`), request, token);
+      } catch (error) {
+        failures.push(`${entry.name}: ${category}.zip: ${error.message}`);
+      }
     }
   }
   need(failures.length === 0, `Native evidence retrieval failed:\n${failures.join('\n')}`);
