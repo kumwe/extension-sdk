@@ -162,7 +162,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: kumwe/producer
-          ref: c304b2befbb2c694a00b6fdab8a0cb36aa724ed1
+          ref: a0a21d534650344e2d0dfc63be0e0f0f219b6620
           path: dependencies/producer
           persist-credentials: false
       - name: Check out computation source

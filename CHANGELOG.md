@@ -9,6 +9,12 @@
 Notable changes to `kumwe/extension-sdk` are recorded here in
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 0.4.3 — 2026-12-21
+
+- Use Producer 0.10.0 for the Studio 0.1.0-beta.22 contract shared with Kumwe App.
+  Extension blocks and authoring targets retain manifest schema 7 and contribution SPI 5.
+- Generate component projects with SDK 0.4.3 so their Studio dependency matches the host.
+
 ## 0.4.2 — 2026-12-12
 
 - Generate component projects with SDK 0.4.2 and Computation 0.3.4 in development. The SDK CLI

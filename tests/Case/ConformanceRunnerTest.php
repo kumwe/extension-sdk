@@ -16,6 +16,7 @@ use Kumwe\Extension\Tests\TestCase;
 use Kumwe\Extension\Toolchain\DeterministicPackageBuilder;
 use Kumwe\Extension\Toolchain\ExtensionPackageConformance;
 use Kumwe\Extension\Toolchain\PackageInspector;
+use Kumwe\Producer\Schema\StudioContractResources;
 use ZipArchive;
 
 /**
@@ -126,7 +127,12 @@ final class ConformanceRunnerTest extends TestCase
         $this->assertTrue(is_array($requirements), 'Runtime requirements must be an object.');
         $this->assertSame('0.1.5', $requirements['kumwe/conversion'] ?? null,
             'Conversion matches the coherent released transitive dependency graph.');
-        $this->assertSame('0.9.0', $requirements['kumwe/producer'] ?? null, 'Producer schemas use the selected stable release.');
+        $this->assertSame('0.10.0', $requirements['kumwe/producer'] ?? null, 'Producer matches the SDK selection.');
+        $this->assertSame(
+            '0.1.0-beta.22',
+            StudioContractResources::releaseRecord()->release(),
+            'Extension manifests must resolve to the Studio contract selected for this SDK.',
+        );
         $this->assertTrue(
             !isset($requirements['kumwe/' . 'app']),
             'A host application must not be a runtime dependency.',
