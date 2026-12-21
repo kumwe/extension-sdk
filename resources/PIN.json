@@ -302,11 +302,11 @@
         },
         {
             "file": "source-candidate-dependencies.json",
-            "sha256": "49bfafa5bfe3935ca00e8c0d7f47f24e9470e679cc60368eaab30ce827e26927"
+            "sha256": "924b11093dda2c2554005103f8d6be317b41e4dd10ca72d7fb248f55414aaebc"
         },
         {
             "file": "source-ci-dependencies.json",
-            "sha256": "36851edb793f21f0c54e617666ecf533c820734a54643aade66dfb9f72d46b10"
+            "sha256": "dd490dff0e9214675901eaabe9f863dd6af092b4abb22bd534dcbe8053476f9e"
         }
     ]
 }
