@@ -27,7 +27,7 @@
       }
     ],
     "examined_dependencies": [
-      "Exact published dependency versions are declared in composer.json. The dependency-selection gate checks the source coordinates in resources/source-ci-dependencies.json and resources/source-candidate-dependencies.json against both CI workflows.",
+      "Exact dependency versions are declared in composer.json. The dependency-selection gate checks the source coordinates in resources/source-ci-dependencies.json and resources/source-candidate-dependencies.json against both CI workflows.",
       "docs/migration-map.json and docs/canonical-package-migration.json preserve canonical symbol ownership for Core integration; their baseline identities are historical provenance."
     ]
   },
@@ -55,19 +55,19 @@
     "public_manifests": [
       {
         "path": "resources/public-api/v1.json",
-        "sha256": "99ab420066aa23b6b483bf01b0de27142b91ec5090e331128ee2d7ec13773683"
+        "sha256": "4f6a1cd6a8fda121053b69580b3228191a94f3f6dcb6b1a6d76066d7ff99d2b1"
       },
       {
         "path": "resources/public-api/signature-details-v1.json",
-        "sha256": "7f2c338a4aa104ad71adc78838928ff70209ebdec9f9c22c6ee9ed90790a8fa7"
+        "sha256": "f78a1e2e995482e29455f6e277534b05dcce57c7377fe7507441c856d08b86ee"
       },
       {
         "path": "resources/capabilities/v1.json",
-        "sha256": "114248ec934de41ee66ca0e56000b3f7bd935ef0776bf02fd46826b3fa456551"
+        "sha256": "a47be16adc5a765fba6ff400229ee7450a110408dee9889dbdacd6dcb086158b"
       },
       {
         "path": "resources/service-map/v1.json",
-        "sha256": "fa3af066587e1c1c4671100ff0052f897a3874a71d348cba12e0ebeafef00b98"
+        "sha256": "cc2319171fb7dadd2d430b92933a5d438c6dcdfac789df9efc8530186847c2e5"
       },
       {
         "path": "resources/contract/classification.json",
@@ -79,7 +79,7 @@
       },
       {
         "path": "resources/PIN.json",
-        "sha256": "b423a87aff1e8476aae6d0f08967aa9c70a60a14542702301b6050a0c81bff8e"
+        "sha256": "535038f8481011c0d0015dc4b5dc9392163d3f340bafe280333a25cbb8660874"
       }
     ],
     "intentionally_excluded": [
@@ -2321,7 +2321,7 @@
     "examples": [
       "examples/direct-construction.php"
     ],
-    "changelog_record": "CHANGELOG.md 0.4.2"
+    "changelog_record": "CHANGELOG.md 0.4.3"
   },
   "release_expectations": {
     "version_policy": "Exact pre-1.0 canonical dependency pins; SDK 0.4 adds the Studio target contract while preserving previous schemas and exports.",
