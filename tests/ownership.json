@@ -702,6 +702,7 @@
     "Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget": {
       "behavior": [
         "Kumwe\\Extension\\Tests\\Case\\StudioAuthoringTargetTest::testTargetPreservesSignedStateAndAddsNoExecutableAuthority",
+        "Kumwe\\Extension\\Tests\\Case\\StudioAuthoringTargetTest::testProductionBlocksAndExtensionChildrenUseSeparateDeclarations",
         "Kumwe\\Extension\\Tests\\Case\\StudioAuthoringTargetTest::testFixturePatternLocksItsOwnGrid"
       ],
       "boundary": [
