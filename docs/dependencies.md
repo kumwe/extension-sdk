@@ -25,7 +25,7 @@ Use the compatibility file derived from the verified binding source and build me
 binding checkout before loading the extension. Never derive expected values by querying
 the runtime under test.
 
-From a Composer project with SDK 0.4.3, Computation 0.3.4 and the extension loaded, place the
+From a Composer project with SDK 0.4.4, Computation 0.3.4 and the extension loaded, place the
 verified file at `candidate-compatibility.json` and the generated source in `generated-component/`.
 Use a fresh output path outside the source tree.
 

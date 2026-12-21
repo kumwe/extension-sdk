@@ -43,6 +43,39 @@ final class StudioAuthoringTargetTest extends TestCase
         $this->assertSame($document->id, $target->identifier(), 'The identifier remains owner-bound.');
     }
 
+    /** @since 0.4.4 */
+    public function testProductionBlocksAndExtensionChildrenUseSeparateDeclarations(): void
+    {
+        $fixture = $this->fixture();
+        $declaration = $fixture->contributions->composition->authoring_targets[0];
+        $target = CanonicalJson::decode($declaration->canonical);
+        $grid = 'kumwe.contract-manifest-seven/grid';
+        $target->contributionDependencies = [(object) [
+            'kind' => 'block-definition',
+            'id' => $grid,
+            'versions' => '1.0.0',
+            'required' => true,
+        ]];
+        $target->coreLayout = (object) [
+            'acceptedChildTypes' => [$grid],
+            'includeProductionContent' => true,
+            'includeProductionPresentation' => true,
+        ];
+        $declaration->canonical = CanonicalJson::stringify($target);
+        $manifest = ExtensionManifest::fromJson(self::encoder(), CanonicalJson::stringify($fixture));
+        $signed = $manifest->contributions()->studioAuthoringTarget($target->id);
+        $this->assertSame($declaration->canonical, $signed->canonical, 'Both layout options are signed.');
+        $this->assertSame([], $manifest->permissions(), 'Opting in grants no host permissions.');
+
+        $target->coreLayout->acceptedChildTypes[] = 'studio.core/heading';
+        $declaration->canonical = CanonicalJson::stringify($target);
+        $this->assertThrows(
+            static fn () => ExtensionManifest::fromJson(self::encoder(), CanonicalJson::stringify($fixture)),
+            InvalidArgumentException::class,
+            'Extensions cannot add reserved Studio blocks to their own list of layout children.'
+        );
+    }
+
     /** @since 0.4.0 */
     public function testFixturePatternLocksItsOwnGrid(): void
     {
