@@ -9,6 +9,12 @@
 Notable changes to `kumwe/extension-sdk` are recorded here in
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 0.4.5 — 2026-12-23
+
+- Align extension targets with Producer 0.12.0 and Studio 0.1.0-beta.26 for hosted
+  draft previews. The host supplies the renderer and controls access to each draft.
+- Generate components with SDK 0.4.5. Manifest schema 7 and contribution SPI 5 stay unchanged.
+
 ## 0.4.4 — 2026-12-21
 
 - Use Producer 0.11.0 to validate Studio 0.1.0-beta.25 targets. Extensions can opt into
