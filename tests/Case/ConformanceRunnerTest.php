@@ -127,9 +127,9 @@ final class ConformanceRunnerTest extends TestCase
         $this->assertTrue(is_array($requirements), 'Runtime requirements must be an object.');
         $this->assertSame('0.1.5', $requirements['kumwe/conversion'] ?? null,
             'Conversion matches the coherent released transitive dependency graph.');
-        $this->assertSame('0.11.0', $requirements['kumwe/producer'] ?? null, 'Producer matches the SDK selection.');
+        $this->assertSame('0.12.0', $requirements['kumwe/producer'] ?? null, 'Producer matches the SDK selection.');
         $this->assertSame(
-            '0.1.0-beta.25',
+            '0.1.0-beta.26',
             StudioContractResources::releaseRecord()->release(),
             'Extension manifests must resolve to the Studio contract selected for this SDK.',
         );
