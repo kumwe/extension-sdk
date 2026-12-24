@@ -261,6 +261,7 @@ jobs:
           node tools/native-release-verification/test-verifier.mjs
       - name: Verify release transitions and repository setup
         run: |
+          node --test tools/update-studio.test.mjs
           bash tools/test-release-record.sh
           bash tools/test-release-integrity.sh
           bash tools/test-release-on-record.sh

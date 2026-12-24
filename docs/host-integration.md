@@ -48,7 +48,7 @@ Producer validates the `authoring-target` declaration. The SDK requires the decl
 namespace on the target ID, owner ID, surface and every resource type. Its owner version must
 match the package version. Core and Studio namespaces are reserved.
 
-With Producer 0.12.0 and Studio 0.1.0-beta.26, set `coreLayout.includeProductionContent` to
+With Producer 0.13.0 and Studio 0.1.0-beta.27, set `coreLayout.includeProductionContent` to
 `true` to place Studio content beside extension blocks. List extension block types in
 `coreLayout.acceptedChildTypes` and require each block definition in `contributionDependencies`.
 Studio supplies its own production types. Set `coreLayout.includeProductionPresentation`

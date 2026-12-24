@@ -9,6 +9,12 @@
 Notable changes to `kumwe/extension-sdk` are recorded here in
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 0.4.6 — 2026-12-24
+
+- Select Producer 0.13.0 and Studio 0.1.0-beta.27 for extension targets.
+- Generate components using Extension SDK 0.4.6.
+- Propose matching SDK upgrades daily after Producer reaches GitHub and Packagist. The build and candidate workflows read one verified Producer commit.
+
 ## 0.4.5 — 2026-12-23
 
 - Align extension targets with Producer 0.12.0 and Studio 0.1.0-beta.26 for hosted
