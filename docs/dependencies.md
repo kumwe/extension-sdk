@@ -10,6 +10,23 @@ Manifest parsing, inspection, deterministic builds and scaffolding receive a
 explicit `canonicalEncoder()` implementation. Producer retains its own Studio canonical profile.
 `ManifestIdentifierPolicies` selects Contribution policies for SDK manifest surfaces.
 
+## Studio dependency updates
+
+[Propose Studio updates](../.github/workflows/update-studio.yml) checks daily for a newer Producer.
+Run the workflow manually on the default branch to check immediately, or run
+`node tools/update-studio.mjs` from a clean checkout with Node 24, PHP 8.5 and curl.
+
+The updater waits until the GitHub tag and Packagist source and dist coordinates agree. It checks
+the released Studio pin, refreshes the SDK patch version and scaffold, and opens a review PR.
+Both source workflows read the same exact Producer SHA from `resources/source-ci-dependencies.json`.
+The dependency check rejects conflicting metadata and the source installer verifies the checkout.
+Existing proposals stay untouched. Inspect failures before retrying with a corrected dependency.
+
+Allow Actions to create PRs and approve the generated checks, or supply a repository-scoped
+`STUDIO_UPDATE_TOKEN` with Contents and Pull requests write permissions to start CI automatically.
+Merge only after source and published dependency checks pass. The existing SDK release workflow
+publishes the merge. Kumwe App can then propose the coordinated Studio update.
+
 ## Optional native author tooling
 
 The production PHP API and generated production extensions require only the encoder contract.
@@ -25,7 +42,7 @@ Use the compatibility file derived from the verified binding source and build me
 binding checkout before loading the extension. Never derive expected values by querying
 the runtime under test.
 
-From a Composer project with SDK 0.4.5, Computation 0.3.4 and the extension loaded, place the
+From a Composer project with SDK 0.4.6, Computation 0.3.4 and the extension loaded, place the
 verified file at `candidate-compatibility.json` and the generated source in `generated-component/`.
 Use a fresh output path outside the source tree.
 
