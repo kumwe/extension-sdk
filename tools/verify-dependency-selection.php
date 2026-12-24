@@ -58,6 +58,21 @@ foreach ($selected as $name => $selection) {
     foreach (['ci.yml', 'source-candidate.yml'] as $workflow) {
         $bytes = (string) file_get_contents($root . '/.github/workflows/' . $workflow);
         $pattern = '~repository: ' . preg_quote($name, '~') . '\R\s+ref: ([0-9a-f]{40})(?:\R|$)~';
+        if ($name === 'kumwe/producer') {
+            // Both builds resolve Producer from the exact SHA already verified above.
+            $reader = <<<'YAML'
+        id: producer
+        run: |
+          sha="$(jq -er '.["kumwe/producer"].ref' resources/source-ci-dependencies.json)"
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+YAML;
+            $binding = '${{ steps.producer.outputs.sha }}';
+            if (substr_count($bytes, $reader) !== 1 || substr_count($bytes, $binding) !== 1) {
+                throw new RuntimeException('Exact Producer selection missing from ' . $workflow);
+            }
+            $bytes = str_replace($binding, $selection['ref'], $bytes);
+        }
         preg_match_all($pattern, $bytes, $matches);
         if (($matches[1] ?? []) !== [$selection['ref']]) {
             throw new RuntimeException('Workflow checkout differs from selected source: ' . $workflow . ': ' . $name);

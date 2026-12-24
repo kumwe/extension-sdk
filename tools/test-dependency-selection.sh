@@ -33,6 +33,6 @@ reset_fixture
 php -r '$p=$argv[1];$d=json_decode(file_get_contents($p),true);$d[0]["requested_ref"]=str_repeat("0",40);file_put_contents($p,json_encode($d));' "$fixture/resources/source-candidate-dependencies.json"
 refused 'stale evidence commit'
 reset_fixture
-php -r '$p=$argv[1];$d=file_get_contents($p);$d=preg_replace_callback("~(repository: kumwe/producer\\R\\s+ref: )[0-9a-f]{40}~", static fn($m) => $m[1] . str_repeat("0",40), $d);file_put_contents($p,$d);' "$fixture/.github/workflows/source-candidate.yml"
+sed -i 's/steps.producer.outputs.sha/steps.producer.outputs.other/' "$fixture/.github/workflows/source-candidate.yml"
 refused 'stale secondary workflow checkout'
 echo 'Dependency selection regression checks passed: 6 invalid graphs refused.'

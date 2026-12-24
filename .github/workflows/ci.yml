@@ -163,11 +163,17 @@ jobs:
           ref: 8571ab575b9b9f2dc1b8a25b3c902d9cf44093cb
           path: dependencies/localization
           persist-credentials: false
+      - name: Read the exact Producer source selection
+        id: producer
+        run: |
+          sha="$(jq -er '.["kumwe/producer"].ref' resources/source-ci-dependencies.json)"
+          [[ "$sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Check out producer source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: kumwe/producer
-          ref: 75ebfcb0a02917f1b785467221dec39d87fccf56
+          ref: ${{ steps.producer.outputs.sha }}
           path: dependencies/producer
           persist-credentials: false
       - name: Check out computation source
