@@ -1,7 +1,7 @@
 {
     "schema": "kumwe-public-api-details/v1",
     "package": "kumwe/extension-sdk",
-    "release": "0.4.6",
+    "release": "0.4.7",
     "namespace": "Kumwe\\Extension\\",
     "symbols": [
         {
@@ -4023,7 +4023,7 @@
                     "parameters": [
                         {
                             "name": "context",
-                            "type": "Kumwe\\Extension\\Spi\\Application\\ExecutionContext",
+                            "type": "Kumwe\\Extension\\Spi\\Application\\ExecutionContext|Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                             "optional": false,
                             "default": null,
                             "variadic": false,
@@ -4068,7 +4068,7 @@
             "properties": [
                 {
                     "name": "context",
-                    "type": "Kumwe\\Extension\\Spi\\Application\\ExecutionContext",
+                    "type": "Kumwe\\Extension\\Spi\\Application\\ExecutionContext|Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                     "readonly": true
                 },
                 {

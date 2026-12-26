@@ -6,6 +6,10 @@ declare(strict_types=1);
 namespace Kumwe\Extension\Tests\Case;
 
 use InvalidArgumentException;
+use Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext;
+use Kumwe\Context\Contract\SystemActor;
+use Kumwe\Context\Value\ExecutionContext as HostContext;
+use Kumwe\Context\Value\SiteContext;
 use Kumwe\Extension\Spi\Application\ExecutionContext;
 use Kumwe\Extension\Spi\BusinessRecord\Application\BusinessRecordReadRequest;
 use Kumwe\Extension\Spi\BusinessRecord\Application\BusinessRecordQueryPurpose;
@@ -17,6 +21,21 @@ use RuntimeException;
 
 final class RequestBoundaryTest extends TestCase
 {
+    public function testRecordRequestPreservesTheDetachedCallbackIdentity(): void
+    {
+        $actor = new class implements SystemActor {
+            public function identifier(): string
+            {
+                return 'system:sdk-test';
+            }
+        };
+        $host = HostContext::issueSystem(new \stdClass(), $actor, SiteContext::default(), 'request-test');
+        $context = new CustomBusinessContext($host);
+        $request = new BusinessRecordReadRequest($context, 'acme.invoice', new RecordQuerySpecification());
+        $this->assertSame($context, $request->context, 'A callback passes its exact issued value to the reader.');
+        $this->assertSame($host->actorId(), $request->context->actorId(), 'The reader can identify the actor.');
+    }
+
     public function testReadRequestPreservesHostContextAndRefusesMalformedScopes(): void
     {
         $context = $this->context();

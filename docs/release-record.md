@@ -55,23 +55,23 @@
     "public_manifests": [
       {
         "path": "resources/public-api/v1.json",
-        "sha256": "f750cadfc1fe3b37776dbd776860a5fe04c03dd0c2eee83293b353c256895f05"
+        "sha256": "22d96d91809af97da5415d3a92fbc8d580cb11266b381df0afa76bbfad294c9e"
       },
       {
         "path": "resources/public-api/signature-details-v1.json",
-        "sha256": "eebebc6d607a35c506ccd6a3cfad3a63216fe02021b0d570bccd8cf18be9d069"
+        "sha256": "b26edef13ba9e2d5909adec5a1eb42b27b17dae8047e0ae37a1b1fd528f43369"
       },
       {
         "path": "resources/capabilities/v1.json",
-        "sha256": "fa9180ba9c65b2ee82f9b725bb9e62e75421f7ab455960c0618ce65c6ebdf0da"
+        "sha256": "6d229f9e06e92494999604f4ccdd82bec3d40f0cd05587247eaec6acbb3ec9e1"
       },
       {
         "path": "resources/service-map/v1.json",
-        "sha256": "22f5ddd6ed2256d07cc10ab163261747e89f6ab6fe7f13e6e7287451f414ea99"
+        "sha256": "5630987407d6ea3dfb560522be0b9ad840a0198bc11773ae443f7493923fe5d0"
       },
       {
         "path": "resources/contract/classification.json",
-        "sha256": "122cc2aa18dd08453d3c14d48e399f0ec5bae3a3c08fff2eee9dfab7b7a5c061"
+        "sha256": "0f1ab83ce70c532d950bb86ee9467fedd59974cc6d4889a9d0dba56790f1232b"
       },
       {
         "path": "resources/contract/generations.json",
@@ -79,7 +79,7 @@
       },
       {
         "path": "resources/PIN.json",
-        "sha256": "9823acd34f9c32126a0a6fe9016d57eb2dc6ba0e7233adf7c582609ee1aa022c"
+        "sha256": "5b1b6ac9677279ad062f0844e320a577fce6721e549b4b4f73afdadda87c5a7e"
       }
     ],
     "intentionally_excluded": [
@@ -2321,7 +2321,7 @@
     "examples": [
       "examples/direct-construction.php"
     ],
-    "changelog_record": "CHANGELOG.md 0.4.6"
+    "changelog_record": "CHANGELOG.md 0.4.7"
   },
   "release_expectations": {
     "version_policy": "Exact pre-1.0 canonical dependency pins; SDK 0.4 adds the Studio target contract while preserving previous schemas and exports.",

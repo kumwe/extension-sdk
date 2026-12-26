@@ -1,7 +1,7 @@
 {
     "schema": "kumwe-package-public-api/v1",
     "package": "kumwe/extension-sdk",
-    "release": "0.4.6",
+    "release": "0.4.7",
     "namespace": "Kumwe\\Extension\\",
     "symbols": {
         "Kumwe\\Extension\\Contract\\NameBasedUuid": {
@@ -4207,7 +4207,7 @@
             "constants": {},
             "properties": {
                 "context": {
-                    "type": "Kumwe\\Extension\\Spi\\Application\\ExecutionContext",
+                    "type": "Kumwe\\Extension\\Spi\\Application\\ExecutionContext|Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                     "static": false,
                     "readonly": true
                 },
@@ -4239,7 +4239,7 @@
                     "parameters": [
                         {
                             "name": "context",
-                            "type": "Kumwe\\Extension\\Spi\\Application\\ExecutionContext",
+                            "type": "Kumwe\\Extension\\Spi\\Application\\ExecutionContext|Kumwe\\BusinessSurface\\Contract\\Application\\Custom\\CustomBusinessContext",
                             "optional": false,
                             "variadic": false,
                             "by_reference": false
