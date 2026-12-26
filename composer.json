@@ -18,7 +18,7 @@
     "kumwe/administrator-contract": "0.2.2",
     "kumwe/automation": "0.2.2",
     "kumwe/business-policy": "0.1.1",
-    "kumwe/business-surface-contract": "0.1.4",
+    "kumwe/business-surface-contract": "0.2.0",
     "kumwe/canonical-json": "0.1.1",
     "kumwe/contribution": "0.1.1",
     "kumwe/conversion": "0.1.5",

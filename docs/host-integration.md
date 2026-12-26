@@ -27,6 +27,11 @@ identity fields, but they never receive raw grants, principals, sessions or an a
 Authorization and resource-policy enforcement happen before invoking extension code and again at the
 host-owned data/service boundary.
 
+Custom actions and views receive a detached `CustomBusinessContext` in Business Surface Contract
+0.2.0. Pass that exact object to `BusinessRecordReadRequest` during the callback. The host retains the
+authorized execution context and resolves only the object issued to the current invocation. Matching
+coordinates, copies, and expired callbacks grant no access. Keep authorization in host services.
+
 ## Declarative authority
 
 Routes, events, jobs, projections, policies, Studio documents and other contributions come only from the

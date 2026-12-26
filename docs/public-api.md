@@ -4287,7 +4287,7 @@ public static function tryFrom(string|int $value): ?static;
 ### __construct
 
 /**
-     * @param  ExecutionContext            $context                 Authenticated site context supplied by the host.
+     * @param  ExecutionContext|CustomBusinessContext $context Exact host-issued request or active custom callback context.
      * @param  string                      $definitionIdentifier    Published definition UUID or multi-segment handle.
      * @param  RecordQuerySpecification    $specification           Bounded query grammar shared by every delivery path.
      * @param ?string $organizationIdentifier Organization scope, when the definition requires one.
@@ -4297,14 +4297,14 @@ public static function tryFrom(string|int $value): ?static;
      */
 
 ```php
-public function __construct(Kumwe\Extension\Spi\Application\ExecutionContext $context, string $definitionIdentifier, Kumwe\Record\Query\RecordQuerySpecification $specification, ?string $organizationIdentifier = NULL, Kumwe\Extension\Spi\BusinessRecord\Application\BusinessRecordQueryPurpose $purpose = \Kumwe\Extension\Spi\BusinessRecord\Application\BusinessRecordQueryPurpose::Browse);
+public function __construct(Kumwe\Extension\Spi\Application\ExecutionContext|Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext $context, string $definitionIdentifier, Kumwe\Record\Query\RecordQuerySpecification $specification, ?string $organizationIdentifier = NULL, Kumwe\Extension\Spi\BusinessRecord\Application\BusinessRecordQueryPurpose $purpose = \Kumwe\Extension\Spi\BusinessRecord\Application\BusinessRecordQueryPurpose::Browse);
 ```
 
 ### Public properties
 
 
 
-- `readonly Kumwe\Extension\Spi\Application\ExecutionContext $context`
+- `readonly Kumwe\Extension\Spi\Application\ExecutionContext|Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext $context`
 
 
 - `readonly string $definitionIdentifier`

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\Extension\Spi\BusinessRecord\Application;
 
+use Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext;
 use Kumwe\Record\Model\BusinessRecordRequestGuard;
 
 use Kumwe\Extension\Spi\Application\ExecutionContext;
@@ -13,7 +14,7 @@ use Kumwe\Record\Query\RecordQuerySpecification;
 final readonly class BusinessRecordReadRequest
 {
     /**
-     * @param  ExecutionContext            $context                 Authenticated site context supplied by the host.
+     * @param  ExecutionContext|CustomBusinessContext $context Exact host-issued request or active custom callback context.
      * @param  string                      $definitionIdentifier    Published definition UUID or multi-segment handle.
      * @param  RecordQuerySpecification    $specification           Bounded query grammar shared by every delivery path.
      * @param ?string $organizationIdentifier Organization scope, when the definition requires one.
@@ -22,7 +23,7 @@ final readonly class BusinessRecordReadRequest
      * @since  0.2.0
      */
     public function __construct(
-        public ExecutionContext $context,
+        public ExecutionContext|CustomBusinessContext $context,
         public string $definitionIdentifier,
         public RecordQuerySpecification $specification,
         public ?string $organizationIdentifier = null,

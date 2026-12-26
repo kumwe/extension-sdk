@@ -6,7 +6,7 @@
     "files": [
         {
             "file": "capabilities/v1.json",
-            "sha256": "fa9180ba9c65b2ee82f9b725bb9e62e75421f7ab455960c0618ce65c6ebdf0da"
+            "sha256": "6d229f9e06e92494999604f4ccdd82bec3d40f0cd05587247eaec6acbb3ec9e1"
         },
         {
             "file": "contract/README.md",
@@ -14,7 +14,7 @@
         },
         {
             "file": "contract/classification.json",
-            "sha256": "122cc2aa18dd08453d3c14d48e399f0ec5bae3a3c08fff2eee9dfab7b7a5c061"
+            "sha256": "0f1ab83ce70c532d950bb86ee9467fedd59974cc6d4889a9d0dba56790f1232b"
         },
         {
             "file": "contract/generations.json",
@@ -30,7 +30,7 @@
         },
         {
             "file": "extension-scaffold/complete-component/composer.json.tpl",
-            "sha256": "813e17d7bc002545111cbec86796e1d9a568221215aaac07a869a53f928eac71"
+            "sha256": "bab43779e3e69d774ad020389bca5e60128e7e2cccb255926498239644ace1d2"
         },
         {
             "file": "extension-scaffold/complete-component/docs/authoring.md.tpl",
@@ -290,23 +290,23 @@
         },
         {
             "file": "public-api/signature-details-v1.json",
-            "sha256": "eebebc6d607a35c506ccd6a3cfad3a63216fe02021b0d570bccd8cf18be9d069"
+            "sha256": "b26edef13ba9e2d5909adec5a1eb42b27b17dae8047e0ae37a1b1fd528f43369"
         },
         {
             "file": "public-api/v1.json",
-            "sha256": "f750cadfc1fe3b37776dbd776860a5fe04c03dd0c2eee83293b353c256895f05"
+            "sha256": "22d96d91809af97da5415d3a92fbc8d580cb11266b381df0afa76bbfad294c9e"
         },
         {
             "file": "service-map/v1.json",
-            "sha256": "22f5ddd6ed2256d07cc10ab163261747e89f6ab6fe7f13e6e7287451f414ea99"
+            "sha256": "5630987407d6ea3dfb560522be0b9ad840a0198bc11773ae443f7493923fe5d0"
         },
         {
             "file": "source-candidate-dependencies.json",
-            "sha256": "41dc3849481f1f0fdc3f01bfea72e273a86302f0306b52745809e3ca378d11cb"
+            "sha256": "d2f49fa2442bb945c6ae57d3aa0b2a7f3b6af465c52cfba3d71b0ae2dfebae23"
         },
         {
             "file": "source-ci-dependencies.json",
-            "sha256": "b5e3b68820d7df5997320df2136a7ec4a1348fd62ec702015d5004a1e80797e8"
+            "sha256": "9456ef5ae94622edae10541ff8640fc111c74ec45f2c76f53a7164cd8077c36c"
         }
     ]
 }

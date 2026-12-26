@@ -9,6 +9,11 @@
 Notable changes to `kumwe/extension-sdk` are recorded here in
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format.
 
+## 0.4.7 — 2026-12-27
+
+- Accept the exact detached view or action context from Business Surface Contract 0.2.0 in record read requests. The host checks invocation identity and current disclosure permissions.
+- Generate components using Extension SDK 0.4.7.
+
 ## 0.4.6 — 2026-12-24
 
 - Select Producer 0.13.0 and Studio 0.1.0-beta.27 for extension targets.

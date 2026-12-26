@@ -359,7 +359,7 @@
             "type": "Kumwe\\Extension\\Spi\\BusinessRecord\\Application\\BusinessRecordReadRequest",
             "kind": "class",
             "path": "src/Spi/BusinessRecord/Application/BusinessRecordReadRequest.php",
-            "source_sha256": "6cf16c27363a939dd483b3dd09866386b58fcf1047120f6cf629c8c7ab9ae754"
+            "source_sha256": "8917b1ba0835e52d407510589997d93e9c7546db260d35de5ca634e9302259cb"
         },
         {
             "type": "Kumwe\\Extension\\Spi\\BusinessRecord\\Application\\BusinessRecordReader",
